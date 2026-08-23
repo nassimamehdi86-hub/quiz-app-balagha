@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>الظواهر البلاغية | دفتر القواعد الشامل</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#3A1E36">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="الظواهر البلاغية">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Rakkas&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF7EC;
+    --grid:rgba(96,132,168,0.16);
+    --ink:#3A1E36;
+    --ink-soft:#6B4A63;
+    --pencil:#7A6A50;
+    --yellow: #FFE58A;
+    --green: #B7E8B0;
+    --pink: #FFC6DA;
+    --blue: #AFD4F2;
+    --orange:#FFCA9B;
+    --lilac: #D8C6F0;
+    --red-pen:#D6483F;
+    --green-pen:#2E8B57;
+    --purple-pen:#8B4F9C;
+    --blue-pen:#2F6FB0;
+    --gold: #C9457A;
+    --gold-light: #F5C9DD;
+    --navy-deep: #3A1E36;
+    --navy-mid: #5C2E52;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; scroll-behavior:smooth; }
+  body{
+    background:
+      radial-gradient(circle at 15% 0%, rgba(201,69,122,0.22), transparent 45%),
+      radial-gradient(circle at 100% 20%, rgba(201,69,122,0.15), transparent 48%),
+      radial-gradient(circle at 50% 100%, rgba(201,69,122,0.12), transparent 58%),
+      linear-gradient(160deg, var(--navy-deep) 0%, var(--navy-mid) 45%, var(--navy-deep) 100%);
+    background-attachment: fixed;
+    color:var(--ink);
+    font-family:'Cairo', sans-serif;
+    padding:0 14px 60px;
+    max-width:820px;
+    margin:0 auto;
+    min-height:100vh;
+  }
+  mark{ padding:1px 6px; border-radius:5px; font-weight:800; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+  mark.y{ background:var(--yellow); }
+  mark.g{ background:var(--green); }
+  mark.p{ background:var(--pink); }
+  mark.b{ background:var(--blue); }
+  mark.o{ background:var(--orange); }
+  mark.l{ background:var(--lilac); }
+
+  /* ===== Sticky nav ===== */
+  .navbar{
+    position:sticky; top:0; z-index:50; background:rgba(30,15,28,0.92); backdrop-filter:blur(6px);
+    display:flex; gap:6px; overflow-x:auto; padding:10px 0; margin:0 -14px 4px; padding-inline:14px;
+    border-bottom:1.5px solid rgba(201,69,122,0.3); -webkit-overflow-scrolling:touch;
+  }
+  .navbar a, .navbar button.nav-link{
+    flex-shrink:0; text-decoration:none; font-size:11.5px; font-weight:800; color:var(--ink);
+    background:#fff; border:1.5px solid var(--ink); border-radius:999px; padding:6px 13px; white-space:nowrap;
+    font-family:'Cairo'; cursor:pointer;
+  }
+  .navbar a:active, .navbar button.nav-link:active{ background:var(--pink); }
+  .install-btn{
+    flex-shrink:0; display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:800; color:#3A1E36;
+    background:linear-gradient(135deg,#FFC6DA,#E79BB8); border:1.5px solid var(--ink); border-radius:999px;
+    padding:6px 14px; white-space:nowrap; cursor:pointer; font-family:'Cairo';
+  }
+  .install-btn.hide{ display:none; }
+  .install-toast{
+    position:fixed; left:14px; right:14px; bottom:16px; z-index:80; max-width:790px; margin:0 auto;
+    background:var(--ink); color:var(--paper); border-radius:14px; padding:12px 16px; font-size:12.5px;
+    display:none; align-items:center; justify-content:space-between; gap:10px; box-shadow:0 10px 30px rgba(0,0,0,0.3);
+  }
+  .install-toast.show{ display:flex; }
+  .install-toast .it-text{ line-height:1.7; }
+  .install-toast .it-text b{ color:var(--pink); }
+  .install-toast button{
+    flex-shrink:0; border:none; border-radius:999px; padding:8px 16px; font-family:'Cairo'; font-weight:800;
+    font-size:12px; cursor:pointer;
+  }
+  .install-toast .go{ background:var(--pink); color:var(--ink); }
+  .install-toast .dismiss{ background:transparent; color:var(--paper); text-decoration:underline; }
+
+  /* ===== Header ===== */
+  .page-title{
+    text-align:center; font-family:'Rakkas', serif; font-size:17px; color:var(--gold-light);
+    letter-spacing:2px; margin:14px 0 6px; text-shadow:0 2px 10px rgba(0,0,0,0.4);
+  }
+  .page-sub{ text-align:center; font-size:12.5px; color:rgba(255,255,255,0.75); margin:0 0 20px; }
+
+  /* ===== Home: lesson grid ===== */
+  .lesson-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:10px 0 30px; }
+  .lesson-card{
+    position:relative; border-radius:18px; padding:20px 14px 16px; text-align:center; cursor:pointer;
+    font-family:'Cairo'; overflow:hidden; min-height:150px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    border:1px solid rgba(255,255,255,0.35);
+    box-shadow:
+      0 10px 0 rgba(0,0,0,0.18),
+      0 16px 24px rgba(0,0,0,0.30),
+      inset 0 2px 0 rgba(255,255,255,0.55),
+      inset 0 -10px 18px rgba(0,0,0,0.12);
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .lesson-card::before{
+    content:''; position:absolute; inset:0; border-radius:18px; pointer-events:none;
+    background:linear-gradient(160deg, rgba(255,255,255,0.5), rgba(255,255,255,0) 40%);
+  }
+  .lesson-card:active{
+    transform:translateY(4px);
+    box-shadow:
+      0 4px 0 rgba(0,0,0,0.18),
+      0 6px 12px rgba(0,0,0,0.28),
+      inset 0 2px 0 rgba(255,255,255,0.5),
+      inset 0 -8px 14px rgba(0,0,0,0.14);
+  }
+  .lesson-card .lc-badge{
+    font-family:'Aref Ruqaa', serif; font-weight:700; font-size:30px; margin:0 auto 8px; line-height:1;
+    filter:drop-shadow(0 2px 3px rgba(0,0,0,0.25));
+  }
+  .lesson-card .lc-title{
+    font-weight:800; font-size:15px; color:var(--ink); position:relative; z-index:1;
+    text-shadow:0 1px 0 rgba(255,255,255,0.4);
+  }
+  .lesson-card .lc-desc{
+    font-size:11px; color:rgba(58,30,54,0.75); margin-top:5px; line-height:1.6; position:relative; z-index:1; font-weight:600;
+  }
+  .lesson-card .lc-progress{
+    margin-top:10px; font-size:10.5px; font-weight:800; color:var(--ink); position:relative; z-index:1;
+    background:rgba(255,255,255,0.55); border-radius:999px; padding:3px 10px; display:inline-block;
+  }
+  .lesson-card.soon{
+    opacity:.85; border-style:dashed; cursor:default; background:rgba(255,255,255,0.06) !important;
+    box-shadow:none; border:1.5px dashed rgba(255,255,255,0.3);
+  }
+  .lesson-card.soon .lc-title, .lesson-card.soon .lc-desc{ color:rgba(255,255,255,0.7); }
+  .lesson-card.soon:active{ transform:none; }
+
+  .results-panel{
+    background:#fff; border:2px solid var(--ink); border-radius:16px; padding:14px 16px 8px; margin:8px 0 30px;
+    box-shadow:5px 5px 0 rgba(58,30,54,0.12);
+  }
+  .results-title{
+    font-family:'Aref Ruqaa', serif; font-weight:700; font-size:16px; color:var(--ink); margin-bottom:10px; text-align:center;
+  }
+  .result-row{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:9px 4px; border-bottom:1px solid rgba(58,30,54,0.1);
+  }
+  .result-row:last-child{ border-bottom:none; }
+  .result-row .rr-name{ font-weight:800; font-size:13px; color:var(--ink); }
+  .result-row .rr-score{
+    font-weight:800; font-size:12.5px; border-radius:999px; padding:4px 12px; white-space:nowrap;
+  }
+  .rr-score.good{ background:var(--green); color:#1c5c36; }
+  .rr-score.mid{ background:var(--yellow); color:#7a5b12; }
+  .rr-score.low{ background:var(--pink); color:#9c2f47; }
+  .rr-score.none{ background:#eee; color:#888; font-weight:700; font-size:11.5px; }
+
+  /* ===== Lesson view header ===== */
+  .lesson-topbar{ display:flex; align-items:center; gap:10px; margin:10px 0 4px; }
+  .back-btn{
+    flex-shrink:0; display:flex; align-items:center; gap:5px; background:#fff; border:1.5px solid var(--ink);
+    border-radius:999px; padding:7px 14px; font-family:'Cairo'; font-weight:800; font-size:12.5px; color:var(--ink); cursor:pointer;
+  }
+  .back-btn:active{ background:var(--pink); }
+
+  .hub{ text-align:center; margin:6px auto 8px; position:relative; }
+  .hub .badge{
+    display:inline-block; background:var(--paper); border:3px solid var(--ink);
+    border-radius:50%; width:170px; height:170px; padding-top:38px;
+    box-shadow:6px 6px 0 rgba(58,30,54,0.12); transform:rotate(-2deg);
+  }
+  .hub .badge b{ display:block; font-family:'Aref Ruqaa', serif; font-weight:700; font-size:26px; color:var(--ink); }
+  .hub .badge span{ display:block; font-size:11px; color:var(--ink-soft); margin-top:8px; padding:0 16px; line-height:1.6; }
+  .hub-def{
+    max-width:520px; margin:14px auto 0; text-align:center; font-size:14px; line-height:2; color:var(--ink);
+    background:#fff; border:2px solid var(--ink); border-radius:14px; padding:14px 18px;
+    box-shadow:4px 4px 0 rgba(58,30,54,0.15);
+  }
+  .hub-def b{ color:var(--ink); }
+
+  /* ===== speak button (shared) ===== */
+  .speak-btn{
+    width:28px; height:28px; border-radius:50%; border:2px solid var(--ink); background:#fff;
+    display:inline-flex; align-items:center; justify-content:center; font-size:12px; cursor:pointer;
+    box-shadow:2px 2px 0 rgba(58,30,54,0.15); flex-shrink:0;
+  }
+  .speak-btn.speaking{ background:var(--pink); }
+  .hub-speak{ margin:10px auto 0; }
+
+  /* ===== Audio / video section ===== */
+  .listen-wrap{
+    background:#fff; border:2px solid var(--ink); border-radius:16px; padding:16px;
+    box-shadow:5px 5px 0 rgba(58,30,54,0.10); margin:26px 0 22px;
+  }
+  .listen-title{
+    display:flex; align-items:center; gap:8px; font-family:'Aref Ruqaa', serif; font-weight:700; font-size:18px;
+    margin-bottom:8px;
+  }
+  .listen-desc{ font-size:12px; color:var(--ink-soft); line-height:1.9; margin-bottom:12px; }
+  .video-frame{
+    position:relative; width:100%; padding-top:56.25%;
+    border-radius:12px; overflow:hidden; border:1.5px solid rgba(58,30,54,0.25); background:#000;
+  }
+  .video-frame iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .video-tabs{ display:flex; gap:8px; margin-bottom:10px; }
+  .video-tab{
+    flex:1; text-align:center; padding:8px 6px; border-radius:10px; border:1.5px solid var(--ink);
+    background:#fff; font-weight:800; font-size:12.5px; cursor:pointer; color:var(--ink);
+  }
+  .video-tab.active{ background:var(--ink); color:#fff; }
+  .video-placeholder{
+    position:relative; width:100%; padding-top:56.25%; border-radius:12px; overflow:hidden;
+    border:1.5px dashed rgba(58,30,54,0.35); background:linear-gradient(150deg,#F5EDF3,#EADCE8);
+  }
+  .video-placeholder .vp-inner{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:8px; text-align:center; padding:16px;
+  }
+  .video-placeholder .vp-icon{ font-size:34px; }
+  .video-placeholder .vp-text{ font-size:13px; font-weight:800; color:var(--ink-soft); }
+
+  /* ===== PDF Section (kept for structure parity, unused/hidden) ===== */
+  .pdf-section{ display:none; }
+
+  /* =========================================================
+     MIND MAP (hierarchical tree)
+  ========================================================= */
+  .mm-title{ text-align:center; font-family:'Aref Ruqaa', serif; font-weight:700; font-size:20px; margin:36px 0 4px; }
+  .mm-hint{ text-align:center; font-size:11.5px; color:var(--ink-soft); margin-bottom:16px; }
+  .mm-wrap{ margin:10px 0 8px; }
+  .mm-root{ display:flex; justify-content:center; margin-bottom:16px; }
+  .mm-root-box{
+    background:var(--ink); color:var(--paper); border-radius:16px; padding:14px 26px; text-align:center;
+    box-shadow:5px 5px 0 rgba(58,30,54,0.18);
+  }
+  .mm-root-box b{ display:block; font-family:'Aref Ruqaa', serif; font-size:24px; }
+  .mm-root-box span{ display:block; font-size:11px; margin-top:6px; opacity:.88; max-width:280px; line-height:1.8; }
+
+  .mm-branches{ display:flex; flex-direction:column; gap:12px; position:relative; padding-right:20px; border-right:3px dashed rgba(58,30,54,0.3); margin-right:8px; }
+  .mm-branch{ background:#fff; border:2px solid var(--ink); border-radius:12px; position:relative; overflow:hidden; }
+  .mm-branch::before{ content:''; position:absolute; right:-20px; top:21px; width:17px; height:2px; background:rgba(58,30,54,0.3); }
+  .mm-branch summary{ list-style:none; cursor:pointer; padding:11px 14px; display:flex; align-items:center; justify-content:space-between; gap:8px; font-family:'Cairo'; font-weight:800; font-size:13.5px; }
+  .mm-branch summary::-webkit-details-marker{ display:none; }
+  .mm-branch .chev{ font-size:11px; transition:transform .2s; flex-shrink:0; }
+  .mm-branch:not([open]) .chev{ transform:rotate(-90deg); }
+
+  .mm-branch.c-blue summary{ background:var(--blue); }
+  .mm-branch.c-blue{ border-color:var(--blue-pen); }
+  .mm-branch.c-green summary{ background:var(--green); }
+  .mm-branch.c-green{ border-color:var(--green-pen); }
+  .mm-branch.c-purple summary{ background:var(--lilac); }
+  .mm-branch.c-purple{ border-color:var(--purple-pen); }
+  .mm-branch.c-orange summary{ background:var(--orange); }
+  .mm-branch.c-orange{ border-color:var(--red-pen); }
+  .mm-branch.c-gold summary{ background:linear-gradient(135deg,#FFC6DA,#E79BB8); }
+  .mm-branch.c-gold{ border-color:var(--gold); }
+  .mm-branch.c-teal summary{ background:#A9E5DC; }
+  .mm-branch.c-teal{ border-color:#1D8C7A; }
+  .mm-branch.c-brown summary{ background:#E3C6A8; }
+  .mm-branch.c-brown{ border-color:#8B5A2B; }
+
+  .mm-branch-body{ padding:14px 14px 16px; }
+
+  /* ----- rule / example bubbles (colored per branch) ----- */
+  .mm-rule{
+    position:relative; font-size:13.5px; font-weight:700; line-height:2.05;
+    padding:12px 14px; border-radius:4px 18px 18px 18px; margin-bottom:10px;
+    border:2.5px solid var(--ink); box-shadow:3px 3px 0 rgba(58,30,54,0.12);
+  }
+  .mm-rule::before{ content:'💡'; position:absolute; top:-13px; right:12px; font-size:16px; background:#fff; border-radius:50%; padding:2px 5px; border:2px solid var(--ink); line-height:1; }
+  .mm-rule b{ font-weight:800; }
+  .mm-example{
+    position:relative; font-size:12.5px; font-weight:600; line-height:1.9;
+    padding:10px 14px 10px 14px; border-radius:18px 4px 18px 18px; margin-top:2px;
+    border:2px dashed var(--ink-soft); background:#fff;
+  }
+  .mm-example::before{ content:'✏️ مثال:'; display:block; font-size:10.5px; font-weight:800; margin-bottom:4px; opacity:.85; }
+  .mm-example b{ font-weight:800; }
+
+  .mm-summary-list{ font-size:13px; line-height:2.3; font-weight:700; }
+  .mm-summary-list b{ display:inline-block; padding:1px 9px; border-radius:999px; background:var(--gold); color:#fff; font-weight:800; margin-inline-end:4px; }
+
+  /* colors per branch: bubble background/border/text tuned per palette */
+  .mm-branch.c-blue .mm-rule{ background:#E4F1FC; border-color:var(--blue-pen); color:#0f3a63; }
+  .mm-branch.c-blue .mm-example{ border-color:var(--blue-pen); color:#0f3a63; }
+  .mm-branch.c-green .mm-rule{ background:#E4F8E2; border-color:var(--green-pen); color:#144a2c; }
+  .mm-branch.c-green .mm-example{ border-color:var(--green-pen); color:#144a2c; }
+  .mm-branch.c-purple .mm-rule{ background:#F1E9FB; border-color:var(--purple-pen); color:#3d215e; }
+  .mm-branch.c-purple .mm-example{ border-color:var(--purple-pen); color:#3d215e; }
+  .mm-branch.c-orange .mm-rule{ background:#FDEBE0; border-color:var(--red-pen); color:#7a1f18; }
+  .mm-branch.c-orange .mm-example{ border-color:var(--red-pen); color:#7a1f18; }
+  .mm-branch.c-gold .mm-rule{ background:#FDF0F6; border-color:var(--gold); color:#7a1447; }
+  .mm-branch.c-gold .mm-example{ border-color:var(--gold); color:#7a1447; }
+  .mm-branch.c-teal .mm-rule{ background:#E1F7F3; border-color:#1D8C7A; color:#0e4941; }
+  .mm-branch.c-teal .mm-example{ border-color:#1D8C7A; color:#0e4941; }
+  .mm-branch.c-brown .mm-rule{ background:#F5E9DC; border-color:#8B5A2B; color:#4a3016; }
+  .mm-branch.c-brown .mm-example{ border-color:#8B5A2B; color:#4a3016; }
+
+  .mm-children{ display:flex; flex-direction:column; gap:10px; margin-top:12px; padding-right:18px; border-right:3px dashed rgba(58,30,54,0.3); }
+  .mm-leaf{ background:#fff; border:2.5px solid rgba(58,30,54,0.3); border-radius:14px; padding:11px 14px; position:relative; box-shadow:2px 2px 0 rgba(58,30,54,0.08); }
+  .mm-leaf::before{ content:''; position:absolute; right:-18px; top:17px; width:15px; height:3px; background:rgba(58,30,54,0.3); }
+  .mm-leaf-title{ font-weight:800; font-size:12.5px; margin-bottom:6px; display:inline-block; padding:3px 12px; border-radius:999px; color:#fff; }
+  .mm-leaf-rule{ font-size:12.3px; font-weight:700; line-height:1.95; margin-top:4px; }
+  .mm-leaf-example{ font-size:11.8px; font-weight:600; margin-top:7px; border-top:1.5px dashed rgba(58,30,54,0.25); padding-top:6px; }
+  .mm-leaf-example b{ font-weight:800; }
+
+  .mm-branch.c-blue .mm-leaf{ border-color:var(--blue-pen); }
+  .mm-branch.c-blue .mm-leaf-title{ background:var(--blue-pen); }
+  .mm-branch.c-blue .mm-leaf-rule, .mm-branch.c-blue .mm-leaf-example{ color:#0f3a63; }
+  .mm-branch.c-green .mm-leaf{ border-color:var(--green-pen); }
+  .mm-branch.c-green .mm-leaf-title{ background:var(--green-pen); }
+  .mm-branch.c-green .mm-leaf-rule, .mm-branch.c-green .mm-leaf-example{ color:#144a2c; }
+  .mm-branch.c-purple .mm-leaf{ border-color:var(--purple-pen); }
+  .mm-branch.c-purple .mm-leaf-title{ background:var(--purple-pen); }
+  .mm-branch.c-purple .mm-leaf-rule, .mm-branch.c-purple .mm-leaf-example{ color:#3d215e; }
+  .mm-branch.c-orange .mm-leaf{ border-color:var(--red-pen); }
+  .mm-branch.c-orange .mm-leaf-title{ background:var(--red-pen); }
+  .mm-branch.c-orange .mm-leaf-rule, .mm-branch.c-orange .mm-leaf-example{ color:#7a1f18; }
+  .mm-branch.c-gold .mm-leaf{ border-color:var(--gold); }
+  .mm-branch.c-gold .mm-leaf-title{ background:var(--gold); }
+  .mm-branch.c-gold .mm-leaf-rule, .mm-branch.c-gold .mm-leaf-example{ color:#7a1447; }
+  .mm-branch.c-teal .mm-leaf{ border-color:#1D8C7A; }
+  .mm-branch.c-teal .mm-leaf-title{ background:#1D8C7A; }
+  .mm-branch.c-teal .mm-leaf-rule, .mm-branch.c-teal .mm-leaf-example{ color:#0e4941; }
+  .mm-branch.c-brown .mm-leaf{ border-color:#8B5A2B; }
+  .mm-branch.c-brown .mm-leaf-title{ background:#8B5A2B; }
+  .mm-branch.c-brown .mm-leaf-rule, .mm-branch.c-brown .mm-leaf-example{ color:#4a3016; }
+
+  /* ===== Section titles ===== */
+  .ex-title{ text-align:center; font-family:'Aref Ruqaa', serif; font-weight:700; font-size:22px; margin:40px 0 6px; color:var(--ink); }
+  .ex-sub{ text-align:center; font-size:12.5px; color:var(--ink-soft); margin-bottom:18px; }
+  .ex-list{ display:flex; flex-direction:column; gap:12px; }
+  .ex-card{ background:#fff; border:2px solid var(--ink); border-radius:14px; padding:14px 16px; box-shadow:4px 4px 0 rgba(58,30,54,0.08); }
+  .ex-card .qn{ display:flex; gap:10px; align-items:flex-start; }
+  .ex-card .num{ flex-shrink:0; width:26px; height:26px; border-radius:50%; background:var(--ink); color:var(--paper); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; }
+  .ex-card .sent{ font-size:16px; font-weight:700; line-height:1.9; }
+
+  .score-badge{ text-align:center; font-weight:800; font-size:12.5px; color:var(--ink-soft); margin:2px 0 16px; }
+  .score-badge b{ color:var(--green-pen); }
+
+  .exam-window{
+    background:#fff; border:2.5px solid var(--ink); border-radius:16px;
+    padding:0 16px 22px; margin:26px 0 22px; box-shadow:6px 6px 0 rgba(58,30,54,0.10);
+    position:relative;
+  }
+  .exam-window-header{
+    background:var(--ink); color:var(--paper); font-family:'Aref Ruqaa', serif; font-weight:700; font-size:19px;
+    margin:0 -16px 6px; padding:12px 40px; border-radius:14px 14px 0 0; text-align:center;
+  }
+  .exam-window .ex-title{ margin:0; }
+
+  .exam-menu-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px; }
+  .exam-menu-btn{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+    background:var(--paper); border:2px solid var(--ink); border-radius:14px; padding:16px 8px;
+    font-family:'Cairo'; font-weight:800; font-size:14px; color:var(--ink); cursor:pointer;
+    box-shadow:4px 4px 0 rgba(58,30,54,0.10); text-align:center;
+  }
+  .exam-menu-btn:active{ transform:translate(2px,2px); box-shadow:2px 2px 0 rgba(58,30,54,0.10); }
+  .exam-menu-btn span{ font-size:11.5px; font-weight:600; color:var(--ink-soft); }
+  .exam-menu-btn.final-menu-btn{ grid-column:1 / -1; background:linear-gradient(135deg,#FFC6DA,#E79BB8); }
+
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(58,30,54,0.6); z-index:200;
+    display:none; align-items:flex-start; justify-content:center;
+    padding:16px 12px; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  }
+  .modal-overlay.show{ display:flex; }
+  .modal-overlay .exam-window{ width:100%; max-width:720px; margin:14px auto; max-height:none; }
+  .modal-close{
+    position:absolute; top:10px; left:10px; z-index:5; width:30px; height:30px; border-radius:50%;
+    border:2px solid var(--paper); background:rgba(255,255,255,0.15); color:var(--paper);
+    font-size:14px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center;
+  }
+  .modal-close:active{ background:rgba(255,255,255,0.3); }
+
+  .student-card{
+    background:#fff; border:2px dashed var(--ink); border-radius:14px; padding:14px 16px; margin:18px 0 6px;
+    box-shadow:4px 4px 0 rgba(58,30,54,0.08);
+  }
+  .student-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .student-label{ font-weight:800; font-size:13.5px; white-space:nowrap; }
+  #studentName{
+    flex:1; min-width:150px; font-family:'Cairo'; font-size:14px; padding:9px 12px; border-radius:9px;
+    border:1.5px solid rgba(58,30,54,0.3); background:var(--paper); color:var(--ink);
+  }
+  #studentName:focus{ outline:none; border-color:var(--blue-pen); }
+  .student-history{ margin-top:10px; font-size:12px; color:var(--ink-soft); line-height:1.8; }
+  .student-history b{ color:var(--green-pen); }
+
+  .tf-options{ display:flex; gap:10px; margin-top:10px; }
+  .tf-btn{
+    flex:1; text-align:center; padding:10px 8px; border:1.5px solid rgba(58,30,54,0.3);
+    border-radius:10px; background:var(--paper); font-family:'Cairo'; font-weight:800; font-size:13.5px; color:var(--ink); cursor:pointer;
+  }
+  .tf-btn.correct{ border-color:var(--green-pen); background:rgba(183,232,176,0.4); }
+  .tf-btn.wrong{ border-color:var(--red-pen); background:rgba(255,198,218,0.35); }
+  .tf-btn:disabled{ cursor:default; opacity:.92; }
+
+  .finish-btn{
+    display:block; width:100%; border:none; border-radius:12px; padding:14px; font-family:'Cairo';
+    font-weight:800; font-size:15px; background:linear-gradient(135deg,#FFC6DA,#E79BB8); color:var(--ink);
+    cursor:pointer; box-shadow:3px 3px 0 rgba(58,30,54,0.15); margin-top:6px;
+  }
+  .finish-btn:active{ transform:translateY(1px); }
+  .final-result{ margin-top:18px; text-align:center; display:none; }
+  .final-result.show{ display:block; }
+  .overall-circle{
+    width:130px; height:130px; border-radius:50%; border:4px solid var(--ink); margin:0 auto 14px;
+    display:flex; align-items:center; justify-content:center; font-family:'Aref Ruqaa', serif; font-size:32px;
+    font-weight:700; background:var(--paper); box-shadow:5px 5px 0 rgba(58,30,54,0.12);
+  }
+  .breakdown{ text-align:right; max-width:340px; margin:0 auto 14px; font-size:13px; line-height:2.1; color:var(--ink-soft); }
+  .breakdown div{ border-bottom:1px dashed rgba(58,30,54,0.15); padding:4px 0; }
+  .delta{ font-weight:800; font-size:13px; border-radius:10px; padding:10px 14px; max-width:420px; margin:0 auto; line-height:1.8; }
+  .delta.up{ background:rgba(183,232,176,0.4); color:var(--green-pen); }
+  .delta.down{ background:rgba(255,198,218,0.35); color:var(--red-pen); }
+  .delta.same{ background:rgba(175,212,242,0.35); color:var(--blue-pen); }
+  .delta.first{ background:rgba(216,198,240,0.35); color:var(--purple-pen); }
+
+  .mcq-options{ display:flex; flex-direction:column; gap:8px; }
+  .mcq-btn{
+    display:block; width:100%; text-align:right; padding:10px 14px; border:1.5px solid rgba(58,30,54,0.3);
+    border-radius:10px; background:var(--paper); font-family:'Cairo'; font-weight:700; font-size:13.5px; color:var(--ink); cursor:pointer;
+  }
+  .mcq-btn.correct{ border-color:var(--green-pen); background:rgba(183,232,176,0.4); }
+  .mcq-btn.wrong{ border-color:var(--red-pen); background:rgba(255,198,218,0.35); }
+  .mcq-btn:disabled{ cursor:default; opacity:.92; }
+  .mcq-explain{ margin-top:10px; font-size:12.5px; color:var(--ink-soft); line-height:1.9; display:none; border-top:1.5px dashed rgba(58,30,54,0.25); padding-top:8px; }
+  .mcq-explain.show{ display:block; }
+  .mcq-explain b{ color:var(--ink); }
+
+  .fill-row{ display:flex; gap:8px; align-items:center; margin-top:10px; flex-wrap:wrap; }
+  .fill-row input{
+    flex:1; min-width:120px; font-family:'Cairo'; font-size:14px; padding:9px 12px; border-radius:9px;
+    border:1.5px solid rgba(58,30,54,0.3); background:var(--paper); color:var(--ink);
+  }
+  .fill-row input:focus{ outline:none; border-color:var(--blue-pen); }
+  .fill-row input.ok{ border-color:var(--green-pen); background:rgba(183,232,176,0.35); }
+  .fill-row input.bad{ border-color:var(--red-pen); background:rgba(255,198,218,0.28); }
+  .fill-row button{
+    flex-shrink:0; border:none; background:var(--ink); color:var(--paper); font-family:'Cairo'; font-weight:800;
+    font-size:12.5px; padding:9px 16px; border-radius:9px; cursor:pointer;
+  }
+  .fill-feedback{ margin-top:8px; font-size:12.5px; line-height:1.9; color:var(--ink-soft); display:none; }
+  .fill-feedback.show{ display:block; }
+  .fill-feedback b{ color:var(--ink); }
+
+  .ex-steps{ display:flex; gap:6px; margin-top:12px; margin-bottom:10px; }
+  .ex-steps span{ flex:1; height:6px; border-radius:4px; background:rgba(58,30,54,0.15); }
+  .ex-steps span.done{ background:var(--green-pen); }
+  .ex-steps span.current{ background:var(--blue-pen); }
+  .ex-steps span.wrong{ background:var(--red-pen); }
+
+  .ex-field{ margin-top:6px; }
+  .ex-field .flabel{ font-size:12px; font-weight:800; color:var(--ink-soft); margin-bottom:6px; display:flex; align-items:center; gap:6px; }
+  .ex-field .flabel .status{ font-size:14px; }
+  .ex-said{ min-height:38px; border:1.5px dashed rgba(58,30,54,0.3); border-radius:10px; padding:8px 12px; font-size:14.5px; font-weight:700; margin-bottom:8px; color:var(--ink-soft); display:flex; align-items:center; }
+  .ex-said.ok{ color:var(--green-pen); border-color:var(--green-pen); border-style:solid; background:rgba(183,232,176,0.28); }
+  .ex-said.bad{ color:var(--red-pen); border-color:var(--red-pen); border-style:solid; background:rgba(255,198,218,0.3); animation:shake .3s; }
+  @keyframes shake{ 0%,100%{transform:translateX(0);} 25%{transform:translateX(-5px);} 75%{transform:translateX(5px);} }
+  .mic-btn{
+    display:flex; align-items:center; justify-content:center; gap:8px; width:100%;
+    border:none; border-radius:12px; padding:12px; font-family:'Cairo'; font-weight:800; font-size:13.5px;
+    background:linear-gradient(135deg,#5eb4a0,#3d8c7a); color:#08201a; cursor:pointer;
+  }
+  .mic-btn.recording{ background:linear-gradient(135deg,#e05252,#a92f2f); color:#fff; }
+  .mic-btn:disabled{ opacity:.5; cursor:not-allowed; }
+  .ex-done-card{ text-align:center; font-weight:800; color:var(--green-pen); padding:10px 0; }
+  .ex-unsupported{ text-align:center; font-size:12px; color:var(--ink-soft); padding:10px 4px; }
+
+  footer{ text-align:center; font-size:11.5px; color:var(--pencil); margin-top:40px; }
+
+  #lessonView{ display:none; }
+</style>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <button class="nav-link" data-go-home>🏠 الرئيسية</button>
+    <button class="nav-link" id="navMindmap" style="display:none">🗺️ الخريطة الذهنية</button>
+    <button class="nav-link" id="navListen" style="display:none">🎧 استمع للدرس</button>
+    <button class="nav-link" data-modal="mcqModal" style="display:none" id="navMcq">✏️ تمرين 1</button>
+    <button class="nav-link" data-modal="fillModal" style="display:none" id="navFill">✏️ تمرين 2</button>
+    <button class="nav-link" data-modal="tfModal" style="display:none" id="navTf">✔️ تمرين 3</button>
+    <button class="nav-link" data-modal="oralModal" style="display:none" id="navOral">🎙️ تمرين 4</button>
+    <button class="nav-link" data-modal="finalModal" style="display:none" id="navFinal">🏁 نتيجتي</button>
+    <button class="install-btn" id="installBtn">📲 تثبيت التطبيق</button>
+  </nav>
+
+  <div class="install-toast" id="installToast">
+    <span class="it-text" id="installToastText">📲 ثبّتي «الظواهر البلاغية» على شاشتك الرئيسية لفتحه كأي تطبيق آخر</span>
+    <span style="display:flex; gap:8px; flex-shrink:0">
+      <button class="go" id="installToastGo">تثبيت</button>
+      <button class="dismiss" id="installToastClose">لاحقًا</button>
+    </span>
+  </div>
+
+  <!-- ============ HOME VIEW ============ -->
+  <div id="homeView">
+    <div class="page-title">— الظواهر البلاغية —</div>
+    <p class="page-sub">اختر الدرس الذي تريد مراجعته 👇 كل درس يحتوي على خريطة ذهنية، شرح مسموع، وأربعة تمارين تفاعلية</p>
+    <div class="student-card" id="studentCard">
+      <div class="student-row">
+        <span class="student-label">👤 اسم التلميذ(ة):</span>
+        <input type="text" id="studentName" placeholder="اكتب اسمك هنا لتُحفظ نتائجك...">
+      </div>
+    </div>
+    <div class="lesson-grid" id="lessonGrid"></div>
+
+    <div class="results-panel" id="resultsPanel">
+      <div class="results-title">📊 نتائجي في كل درس</div>
+      <div id="resultsList"></div>
+    </div>
+  </div>
+
+  <!-- ============ LESSON VIEW ============ -->
+  <div id="lessonView">
+    <div class="lesson-topbar">
+      <button class="back-btn" data-go-home>→ رجوع للرئيسية</button>
+    </div>
+
+    <div class="hub">
+      <div class="badge" id="lvBadge">
+        <b id="lvTitle"></b>
+        <span id="lvSubtitle"></span>
+      </div>
+    </div>
+    <p class="hub-def" id="lvDef"></p>
+    <div class="hub-speak" style="text-align:center">
+      <button class="speak-btn" id="hubSpeakBtn" title="استمع للتعريف">🔊</button>
+    </div>
+
+    <!-- ============ LISTEN ============ -->
+    <div id="listen" class="listen-wrap">
+      <div class="listen-title">🎧 استمع لشرح الأستاذ الكامل</div>
+      <div class="video-tabs" id="videoTabs" style="display:none"></div>
+      <div class="video-frame" id="videoFrameWrap">
+        <iframe id="lvVideo" src="" title="شرح الدرس" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="video-placeholder" id="videoPlaceholder" style="display:none">
+        <div class="vp-inner">
+          <div class="vp-icon">🎬</div>
+          <div class="vp-text">الفيديو الشارح لهذا الدرس سيُضاف قريبًا</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ MIND MAP ============ -->
+    <div id="mindmap">
+      <div class="mm-title">🗺️ الخريطة الذهنية للدرس</div>
+      <p class="mm-hint">اضغط على أي عنوان لفتح/طي تفاصيله — رتّبنا القواعد من الأهم إلى التفاصيل لتسهيل الحفظ</p>
+      <div class="mm-wrap" id="mmWrap"></div>
+    </div>
+
+    <!-- ============ EXERCISES MENU ============ -->
+    <div class="exam-window">
+      <div class="exam-window-header">🎯 التمارين والاختبار</div>
+      <p class="ex-sub">اضغط على أي تمرين لفتحه في نافذة مستقلة، وأغلقه بزر ✕ عند الانتهاء</p>
+      <div class="exam-menu-grid">
+        <button class="exam-menu-btn" id="menuMcq" data-modal="mcqModal">✏️ تمرين 1<span>اختيار من متعدد</span></button>
+        <button class="exam-menu-btn" id="menuFill" data-modal="fillModal">✏️ تمرين 2<span>أكمل الفراغ</span></button>
+        <button class="exam-menu-btn" id="menuTf" data-modal="tfModal">✔️ تمرين 3<span>صواب أم خطأ</span></button>
+        <button class="exam-menu-btn" id="menuOral" data-modal="oralModal">🎙️ تمرين 4<span>تطبيق شفهي</span></button>
+        <button class="exam-menu-btn final-menu-btn" id="menuFinal" data-modal="finalModal">🏁 نتيجتي النهائية<span>بعد إتمام التمارين</span></button>
+      </div>
+    </div>
+
+    <div class="student-card" id="lessonStudentCard">
+      <div class="student-history" id="studentHistory">لا توجد محاولات سابقة بعد — اكتب اسمك وابدأ التمارين! 🌱</div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: EXERCISE 1 : MCQ ============ -->
+  <div class="modal-overlay" id="mcqModal">
+    <div class="exam-window">
+      <button class="modal-close" data-close>✕</button>
+      <div class="exam-window-header">✏️ تمرين 1 — اختيار من متعدد</div>
+      <p class="ex-sub">اختر الإجابة الصحيحة، وستظهر لك النتيجة والتفسير فورًا</p>
+      <p class="score-badge">النتيجة: <b id="mcqScore">0</b> / <span id="mcqTotal">0</span></p>
+      <div class="ex-list" id="mcqList"></div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: EXERCISE 2 : FILL BLANK ============ -->
+  <div class="modal-overlay" id="fillModal">
+    <div class="exam-window">
+      <button class="modal-close" data-close>✕</button>
+      <div class="exam-window-header">✏️ تمرين 2 — أكمل الفراغ</div>
+      <p class="ex-sub">اكتب الإجابة المناسبة بدل الفراغ، ثم اضغط «تحقق»</p>
+      <p class="score-badge">النتيجة: <b id="fillScore">0</b> / <span id="fillTotal">0</span></p>
+      <div class="ex-list" id="fillList"></div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: EXERCISE 3 : TRUE / FALSE ============ -->
+  <div class="modal-overlay" id="tfModal">
+    <div class="exam-window">
+      <button class="modal-close" data-close>✕</button>
+      <div class="exam-window-header">✔️ تمرين 3 — صواب أم خطأ</div>
+      <p class="ex-sub">اقرأ العبارة جيدًا وحدّد إن كانت صحيحة أم خاطئة، وستظهر لك التصحيح فورًا</p>
+      <p class="score-badge">النتيجة: <b id="tfScore">0</b> / <span id="tfTotal">0</span></p>
+      <div class="ex-list" id="tfList"></div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: EXERCISE 4 : ORAL ============ -->
+  <div class="modal-overlay" id="oralModal">
+    <div class="exam-window">
+      <button class="modal-close" data-close>✕</button>
+      <div class="exam-window-header">🎙️ تمرين 4 — تطبيق شفهي</div>
+      <p class="ex-sub">أجب شفهيًا عن كل خانة بالضغط على 🎙️ — إن أخطأت ستظهر إجابتك بالأحمر مع صوت تنبيه، وتحاول من جديد حتى تصبح صحيحة</p>
+      <p class="score-badge">النتيجة: <b id="oralScore">0</b> / <span id="oralTotal">0</span></p>
+      <div class="ex-list" id="exList"></div>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: FINAL RESULT ============ -->
+  <div class="modal-overlay" id="finalModal">
+    <div class="exam-window">
+      <button class="modal-close" data-close>✕</button>
+      <div class="exam-window-header">🏁 النتيجة النهائية</div>
+      <p class="ex-sub">بعد إتمام التمارين الأربعة، اضغط الزر لحساب نسبة تمكّنك من الدرس. ستُحفظ نتيجتك في هاتفك لتتم مقارنتها بمحاولتك القادمة</p>
+      <button class="finish-btn" id="finishBtn">✅ إنهاء الاختبار وحساب نتيجتي</button>
+      <div class="final-result" id="finalResult"></div>
+    </div>
+  </div>
+
+  <footer>الظواهر البلاغية — دفتر القواعد الشامل: خرائط ذهنية هرمية · استماع · تمارين تفاعلية لكل درس 📖</footer>
+
+<script>
+/* =========================================================================================
+   بيانات الدروس — لإضافة درس جديد لاحقًا: أضف كائنًا جديدًا لمصفوفة LESSONS بنفس البنية.
+   video: [] فارغة تعني أن الفيديو "قريبًا"؛ أضف {yt:'VIDEO_ID'} لعرضه.
+   ========================================================================================= */
+  const LESSONS = [
+    {
+      id:'tashbih', title:'التشبيه', subtitle:'بيان مشاركة شيء<br>لغيره في صفة بأداة', badgeColor:'#FFC6DA', icon:'🌸',
+      def:'<b>تعريفه:</b> بيان <mark class="y">مشارَكة</mark> شيء أو أشياء لغيرها في <mark class="g">صفةٍ</mark> أو أكثر <mark class="b">بأداةٍ</mark> لغَرَض.<br><span style="font-size:12.5px">مثال: محمدٌ <mark class="b">كـ</mark> الأسد في الشجاعة.</span>',
+      video:[{yt:'1nUuVSnATic'}],
+      tree:[
+        { title:'أركان التشبيه (أربعة)', color:'blue',
+          rule:'للتشبيه <mark class="b"><b>أربعة أركان</b></mark> أساسية لا يقوم بدونها المعنى:',
+          children:[
+            { title:'المُشَبَّه', rule:'هو الطّرف <mark class="l"><b>الأول</b></mark> الذي أُريد بيان مشاركته لغيره في صفة.', example:'محمدٌ كالأسد في الشّجاعة — <b>محمدٌ</b>: مُشَبَّه' },
+            { title:'الأداة', rule:'اللّفظ الذي يدلّ على معنى المشابهة، وتكون <mark class="l"><b>اسمًا أو فعلًا أو حرفًا</b></mark>.', example:'نحو: الكاف، كأنّ، مثل، شِبه، حاكى، شابَهَ، يُضارعُ، يُماثِلُ' },
+            { title:'المُشَبَّه به', rule:'هو الطّرف <mark class="l"><b>الثاني</b></mark> الذي أُلحق به المُشَبَّه لقوّة الصّفة فيه.', example:'محمدٌ كالأسد في الشّجاعة — <b>الأسد</b>: مُشَبَّه به' },
+            { title:'وجه الشّبه', rule:'الوصف الخاصّ الذي يشترك فيه الطّرفان، ويجب أن يكون <mark class="l"><b>أقوى وأظهر في المُشَبَّه به</b></mark> منه في المُشَبَّه.', example:'هو كاللّيث جرأةً، ومثل السّيف مضاءً، ويُحاكي الماء رقّةً' }
+          ]
+        },
+        { title:'أداة التشبيه وأنواعها', color:'green',
+          rule:'هي اللّفظ الذي يدلّ على معنى المشابهة، وتكون <mark class="l"><b>اسمًا أو فعلًا أو حرفًا</b></mark>:',
+          children:[
+            { title:'حرف', rule:'مثل: <mark class="l"><b>الكاف، كأنّ</b></mark>.', example:'محمدٌ <b>كـ</b>الأسد — أخي <b>كأنّه</b> البدر' },
+            { title:'اسم', rule:'مثل: <mark class="l"><b>مثل، شِبه، شبيه، يُماثِلُ</b></mark>.', example:'أخي <b>مثل</b> الغصن لينًا — أخي <b>شبيه</b> البدر حُسنًا' },
+            { title:'فعل', rule:'مثل: <mark class="l"><b>حاكى، شابَهَ، يُضارعُ</b></mark>.', example:'وخيل <b>تحاكي</b> البرق لونًا وسرعة' }
+          ]
+        },
+        { title:'وجه الشّبه', color:'orange',
+          rule:'هو <mark class="l"><b>الوصف الخاصّ</b></mark> الذي يشترك فيه الطّرفان، ويجب أن يكون <mark class="b"><b>أقوى وأظهر في المُشَبَّه به</b></mark> منه في المُشَبَّه.',
+          example:'هو كاللّيث <b>جرأةً</b>، ومثل السّيف <b>مضاءً</b>، ويُحاكي الماء <b>رقّةً</b>' },
+        { title:'أمثلة تطبيقية من الدرس', color:'purple',
+          rule:`<div class="mm-summary-list">
+            <b>1</b> أمّي كالوردة لمسًا وشذًا: الأداة الكاف، المُشَبَّه به الوردة، وجه الشّبه اللّمس والشّذا.<br>
+            <b>2</b> أخي مثل الغصن لينًا: الأداة مثل، المُشَبَّه به الغصن، وجه الشّبه اللّين.<br>
+            <b>3</b> أخي شبيه البدر حُسنًا: الأداة شبيه، المُشَبَّه به البدر، وجه الشّبه الحُسن.<br>
+            <b>4</b> أنتَ عندي كليلة القدر في القدر: المُشَبَّه به ليلة القدر، وجه الشّبه القدر (المكانة).<br>
+            <b>5</b> وكن كالشّمس تظهر كلّ يوم: المُشَبَّه به الشّمس، وجه الشّبه الظّهور كلّ يوم.<br>
+            <b>6</b> ولا تكُ في التّغيّب كالهلال: المُشَبَّه به الهلال، وجه الشّبه التّغيّب.
+          </div>` },
+        { title:'📌 خلاصة القواعد', color:'gold',
+          rule:`<div class="mm-summary-list">
+            <b>1)</b> التشبيه بيان مشاركة شيء لغيره في صفة بأداة لغرض.<br>
+            <b>2)</b> أركانه أربعة: المُشَبَّه، الأداة، المُشَبَّه به، وجه الشّبه.<br>
+            <b>3)</b> الأداة تكون اسمًا أو فعلًا أو حرفًا.<br>
+            <b>4)</b> وجه الشّبه يجب أن يكون أقوى وأظهر في المُشَبَّه به منه في المُشَبَّه.<br>
+            <b>5)</b> إذا ذُكِرت جميع أركان التشبيه سُمِّي تشبيهًا تامًّا، وهناك أنواع أخرى بحسب ذكر الأداة ووجه الشّبه أو حذفهما.
+          </div>` }
+      ],
+      MCQ:[
+        { q:'ما تعريف التشبيه؟', options:['بيان مشاركة شيء أو أشياء لغيرها في صفة أو أكثر بأداة لغرض','وصف الاسم بما قبله','توضيح المتبوع بلا واسطة','تأكيد الحكم على المتبوع'], correct:0, explain:'التشبيه هو <b>بيان مشاركة شيء أو أشياء لغيرها في صفة أو أكثر بأداة لغرض</b>.' },
+        { q:'كم عدد أركان التشبيه؟', options:['ثلاثة','أربعة','خمسة','ركنان فقط'], correct:1, explain:'أركان التشبيه <b>أربعة</b>: المُشَبَّه، الأداة، المُشَبَّه به، وجه الشّبه.' },
+        { q:'محمدٌ كالأسد في الشّجاعة. ما المُشَبَّه في هذه الجملة؟', options:['محمد','الأسد','الكاف','الشّجاعة'], correct:0, explain:'<b>محمد</b> هو الطّرف الأول (المُشَبَّه) الذي أُريد بيان مشاركته للأسد.' },
+        { q:'في الجملة نفسها، ما المُشَبَّه به؟', options:['محمد','الأسد','الكاف','الشّجاعة'], correct:1, explain:'<b>الأسد</b> هو الطّرف الثاني (المُشَبَّه به) الذي أُلحق به محمد لقوّة الصّفة فيه.' },
+        { q:'ما اللّفظ الذي يدلّ على معنى المشابهة، ويكون اسمًا أو فعلًا أو حرفًا؟', options:['المُشَبَّه','المُشَبَّه به','الأداة','وجه الشّبه'], correct:2, explain:'هذا تعريف <b>الأداة</b> بالضّبط.' },
+        { q:'أيّ ركن يجب أن يكون أقوى وأظهر في المُشَبَّه به منه في المُشَبَّه؟', options:['المُشَبَّه','الأداة','المُشَبَّه به','وجه الشّبه'], correct:3, explain:'<b>وجه الشّبه</b> يجب أن يكون أقوى وأظهر في المُشَبَّه به.' },
+        { q:'أمّي كالوردة لمسًا وشذًا. ما أداة التشبيه هنا؟', options:['أمّي','الكاف','الوردة','لمسًا'], correct:1, explain:'أداة التشبيه هنا هي <b>الكاف</b>.' },
+        { q:'أخي مثل الغصن لينًا. ما وجه الشّبه هنا؟', options:['أخي','مثل','الغصن','اللّين'], correct:3, explain:'وجه الشّبه هو <b>اللّين</b>، وهو الصّفة المشتركة.' },
+        { q:'أخي شبيه البدر حُسنًا. ما نوع أداة التشبيه "شبيه"؟', options:['حرف','اسم','فعل','لا تُعدّ أداة'], correct:1, explain:'"شبيه" أداة <b>اسمية</b>.' },
+        { q:'وخيل تحاكي البرق لونًا وسرعة. ما نوع أداة التشبيه "تحاكي"؟', options:['حرف','اسم','فعل','ليست أداة'], correct:2, explain:'"تحاكي" أداة <b>فعلية</b>.' },
+        { q:'أيّ الأدوات التالية أداة تشبيه حرفية؟', options:['الكاف وكأنّ','مثل وشبيه','حاكى وشابَهَ','يُضارعُ ويُماثِلُ'], correct:0, explain:'<b>الكاف وكأنّ</b> من الأدوات الحرفية.' },
+        { q:'من مؤشّرات أيّ نمط كثرة الصّور البيانية والتشبيه؟', options:['النّمط الحجاجي','النّمط السّردي','النّمط الوصفي','النّمط التّفسيري'], correct:2, explain:'من مؤشّرات <b>النّمط الوصفي</b> كثرة الصّور البيانية، والتشبيه واحدٌ منها.' }
+      ],
+      FILL:[
+        { s:'أمّي كالوردة لمسًا وشذًا. — المُشَبَّه به: ___', accept:['الوردة'], explain:'المُشَبَّه به هو <b>الوردة</b>.' },
+        { s:'أخي مثل الغصن لينًا. — المُشَبَّه: ___', accept:['أخي'], explain:'المُشَبَّه هو <b>أخي</b>.' },
+        { s:'أخي شبيه البدر حُسنًا. — الأداة: ___', accept:['شبيه'], explain:'الأداة هنا هي <b>شبيه</b>.' },
+        { s:'أنتَ عندي كليلة القدر في القدر. — المُشَبَّه به: ___', accept:['ليلة القدر','القدر'], explain:'المُشَبَّه به هو <b>ليلة القدر</b>.' },
+        { s:'وكن كالشّمس تظهر كلّ يوم. — وجه الشّبه: ___', accept:['الظهور كل يوم','الظهور'], explain:'وجه الشّبه هو <b>الظّهور كلّ يوم</b>.' },
+        { s:'ولا تكُ في التّغيّب كالهلال. — المُشَبَّه به: ___', accept:['الهلال'], explain:'المُشَبَّه به هو <b>الهلال</b>.' },
+        { s:'وخيل تحاكي البرق لونًا وسرعة. — الأداة: ___', accept:['تحاكي'], explain:'الأداة هنا فعل: <b>تحاكي</b>.' },
+        { s:'وكالصّخر إذ تهوي. — وجه الشّبه: ___', accept:['الهوي','الهَوِيّ'], explain:'وجه الشّبه هو <b>الهَوِيّ</b> (السّقوط بسرعة).' },
+        { s:'وكالماء في الجري. — وجه الشّبه: ___', accept:['الجريان','الجري'], explain:'وجه الشّبه هو <b>الجريان</b>.' },
+        { s:'أعوام إقباله كاليوم في قِصَر. — وجه الشّبه: ___', accept:['القصر','قصر'], explain:'وجه الشّبه هو <b>القِصَر</b>.' },
+        { s:'ويوم إعراضه في الطّول كالحجج. — وجه الشّبه: ___', accept:['الطول','طول'], explain:'وجه الشّبه هو <b>الطّول</b>.' }
+      ],
+      TF:[
+        { s:'للتشبيه أربعة أركان.', v:true, explain:'صواب: أركان التشبيه أربعة: المُشَبَّه، الأداة، المُشَبَّه به، وجه الشّبه.' },
+        { s:'أداة التشبيه تكون اسمًا فقط.', v:false, explain:'خطأ: أداة التشبيه تكون <b>اسمًا أو فعلًا أو حرفًا</b>.' },
+        { s:'وجه الشّبه يجب أن يكون أقوى وأظهر في المُشَبَّه منه في المُشَبَّه به.', v:false, explain:'خطأ: العكس صحيح؛ يجب أن يكون أقوى وأظهر <b>في المُشَبَّه به</b>.' },
+        { s:'"الكاف" و"كأنّ" من أدوات التشبيه الحرفية.', v:true, explain:'صواب: هما من الأدوات الحرفية.' },
+        { s:'"حاكى" و"شابَهَ" و"يُضارعُ" من أدوات التشبيه الفعلية.', v:true, explain:'صواب: هذه أفعال تدلّ على المشابهة.' },
+        { s:'في "أخي مثل الغصن لينًا"، "الغصن" هو المُشَبَّه.', v:false, explain:'خطأ: "الغصن" هو <b>المُشَبَّه به</b>، و"أخي" هو المُشَبَّه.' },
+        { s:'من مؤشّرات النّمط الوصفي كثرة الصّور البيانية والتشبيه.', v:true, explain:'صواب: هذا من أبرز مؤشّرات النّمط الوصفي.' },
+        { s:'وجه الشّبه هو نفسه أداة التشبيه.', v:false, explain:'خطأ: وجه الشّبه هو الصّفة المشتركة، والأداة هي اللّفظ الدّالّ على المشابهة، وهما ركنان مختلفان.' }
+      ],
+      EX:[
+        { s:'أمّي كالوردة لمسًا وشذًا.', a:'أمي', m:'الوردة', h:'الكاف' },
+        { s:'أخي مثل الغصن لينًا.', a:'أخي', m:'الغصن', h:'مثل' },
+        { s:'أخي شبيه البدر حُسنًا.', a:'أخي', m:'البدر', h:'شبيه' },
+        { s:'أنتَ عندي كليلة القدر في القدر.', a:'أنت', m:'ليلة القدر', h:'الكاف' },
+        { s:'وكن كالشّمس تظهر كلّ يوم.', a:'أنت', m:'الشمس', h:'الكاف' },
+        { s:'ولا تكُ في التّغيّب كالهلال.', a:'أنت', m:'الهلال', h:'الكاف' },
+        { s:'وخيل تحاكي البرق لونًا وسرعة.', a:'الخيل', m:'البرق', h:'تحاكي' },
+        { s:'أعوام إقباله كاليوم في قِصَر.', a:'الأعوام', m:'اليوم', h:'الكاف' }
+      ]
+    },
+    {
+      id:'anwa-tashbih', title:'أنواع التشبيه', subtitle:'تصنيفه حسب الأداة<br>ووجه الشَّبه', badgeColor:'#AFD4F2', icon:'🗂️',
+      def:'<b>تعريفه:</b> يُصنَّف التشبيه بحسب <mark class="y">ذكر الأداة</mark> أو <mark class="g">حذفها</mark>، وبحسب <mark class="b">ذكر وجه الشّبه</mark> أو <mark class="l">حذفه</mark>.<br><span style="font-size:12.5px">فإذا ذُكِرت الأداة ووجه الشّبه معًا سُمّي <mark class="y">تشبيهًا تامًّا</mark>، وإذا حُذِفا معًا سُمّي <mark class="g">تشبيهًا بليغًا</mark>.</span>',
+      video:[{yt:'LFttWyvvM98'}],
+      tree:[
+        { title:'تصنيف حسب الأداة', color:'blue',
+          rule:'يُصنَّف التشبيه بحسب ذكر الأداة أو حذفها إلى نوعين:',
+          children:[
+            { title:'التشبيه المرسل', rule:'<mark class="l"><b>تُذكر</b></mark> فيه الأداة.', example:'هو <b>كالبحر</b> كرمًا' },
+            { title:'التشبيه المؤكَّد', rule:'<mark class="l"><b>تُحذف</b></mark> فيه الأداة.', example:'هو <b>بحرٌ</b> في الجود' }
+          ]
+        },
+        { title:'تصنيف حسب وجه الشّبه', color:'green',
+          rule:'يُصنَّف التشبيه بحسب ذكر وجه الشّبه أو حذفه إلى نوعين:',
+          children:[
+            { title:'التشبيه المفصَّل', rule:'<mark class="l"><b>يُذكر</b></mark> فيه وجه الشّبه.', example:'زيدٌ كالأسد <b>في الشّجاعة</b>' },
+            { title:'التشبيه المجمَل', rule:'<mark class="l"><b>يُحذف</b></mark> فيه وجه الشّبه.', example:'النّحو في الكلام <b>كالملح</b> في الطّعام' }
+          ]
+        },
+        { title:'الأنواع المركَّبة (الجامعة)', color:'orange',
+          rule:'بدمج المعيارين السّابقين (الأداة ووجه الشّبه) نحصل على نوعين جامعين:',
+          children:[
+            { title:'التشبيه التّام (المرسل المفصَّل)', rule:'<mark class="l"><b>يُذكر فيه وجه الشّبه والأداة معًا</b></mark>.', example:'وجهه منيرٌ <b>كالقمر</b>' },
+            { title:'التشبيه البليغ (المجمل المؤكَّد)', rule:'<mark class="l"><b>يُحذف فيه وجه الشّبه والأداة معًا</b></mark>، وهو أبلغ الأنواع لأنّه يوحي بأنّ المُشَبَّه عين المُشَبَّه به.', example:'<b>محمدٌ أسدٌ</b>' }
+          ]
+        },
+        { title:'📌 خلاصة القواعد', color:'gold',
+          rule:`<div class="mm-summary-list">
+            <b>1)</b> التشبيه المرسل: تُذكر فيه الأداة.<br>
+            <b>2)</b> التشبيه المؤكَّد: تُحذف فيه الأداة.<br>
+            <b>3)</b> التشبيه المفصَّل: يُذكر فيه وجه الشّبه.<br>
+            <b>4)</b> التشبيه المجمَل: يُحذف فيه وجه الشّبه.<br>
+            <b>5)</b> التشبيه التّام = مرسل + مفصَّل (تُذكر الأداة ووجه الشّبه معًا).<br>
+            <b>6)</b> التشبيه البليغ = مجمل + مؤكَّد (تُحذف الأداة ووجه الشّبه معًا)، وهو أبلغ الأنواع.
+          </div>` }
+      ],
+      MCQ:[
+        { q:'هو كالبحر كرمًا. ما نوع هذا التشبيه من حيث الأداة؟', options:['مرسل','مؤكد','مفصل','مجمل'], correct:0, explain:'الأداة "الكاف" مذكورة، فهو <b>مرسل</b>.' },
+        { q:'هو بحرٌ في الجود. ما نوع هذا التشبيه من حيث الأداة؟', options:['مرسل','مؤكد','مفصل','مجمل'], correct:1, explain:'الأداة محذوفة، فهو <b>مؤكَّد</b>.' },
+        { q:'النّحو في الكلام كالملح في الطّعام. ما نوع هذا التشبيه من حيث وجه الشّبه؟', options:['مفصل','مجمل','مرسل','مؤكد'], correct:1, explain:'وجه الشّبه محذوف، فهو <b>مجمل</b>.' },
+        { q:'زيدٌ كالأسد في الشّجاعة. ما نوع هذا التشبيه من حيث وجه الشّبه؟', options:['مفصل','مجمل','مرسل','مؤكد'], correct:0, explain:'وجه الشّبه "الشّجاعة" مذكور، فهو <b>مفصَّل</b>.' },
+        { q:'وجهه منيرٌ كالقمر. ما نوع هذا التشبيه؟', options:['بليغ','تام','مرسل مجمل فقط','مؤكد مفصل فقط'], correct:1, explain:'ذُكِرت الأداة (الكاف) ووجه الشّبه (منير) معًا، فهو <b>تام</b> (مرسل مفصَّل).' },
+        { q:'محمدٌ أسدٌ. ما نوع هذا التشبيه؟', options:['تام','بليغ','مرسل','مفصل'], correct:1, explain:'حُذِفت الأداة ووجه الشّبه معًا، فهو <b>بليغ</b> (مجمل مؤكَّد).' },
+        { q:'التشبيه المرسل هو ما ___ فيه الأداة؟', options:['تُذكر','تُحذف','تتكرّر','تُقدَّر'], correct:0, explain:'التشبيه المرسل <b>تُذكر</b> فيه الأداة.' },
+        { q:'التشبيه المؤكَّد هو ما ___ فيه الأداة؟', options:['تُذكر','تُحذف','تتكرّر','تُقدَّر'], correct:1, explain:'التشبيه المؤكَّد <b>تُحذف</b> فيه الأداة.' },
+        { q:'التشبيه التّام يُسمّى أيضًا؟', options:['المرسل المفصَّل','المجمل المؤكَّد','المرسل المؤكَّد','المفصَّل المجمل'], correct:0, explain:'التشبيه التّام هو <b>المرسل المفصَّل</b>.' },
+        { q:'التشبيه البليغ يُسمّى أيضًا؟', options:['المرسل المفصَّل','المجمل المؤكَّد','المرسل المؤكَّد','المفصَّل المؤكَّد'], correct:1, explain:'التشبيه البليغ هو <b>المجمل المؤكَّد</b>.' },
+        { q:'أيّ الأنواع التالية يُعدّ أبلغ أنواع التشبيه لأنّه يوحي بأنّ المُشَبَّه عين المُشَبَّه به؟', options:['المرسل','المفصَّل','البليغ','التّام'], correct:2, explain:'<b>البليغ</b> أبلغ الأنواع لأنّه حُذِفت منه الأداة ووجه الشّبه معًا فأوحى بالاتّحاد.' },
+        { q:'محمدٌ أسدٌ. لماذا سُمّي هذا التشبيه بليغًا؟', options:['لأنّه حُذِفت منه الأداة ووجه الشّبه معًا','لأنّه ذُكِرت فيه الأداة فقط','لأنّه ذُكِر فيه وجه الشّبه فقط','لأنّه ذُكِرت فيه جميع الأركان'], correct:0, explain:'سُمّي بليغًا لأنّه <b>حُذِفت منه الأداة ووجه الشّبه معًا</b>.' }
+      ],
+      FILL:[
+        { s:'هو كالبحر كرمًا. — نوعه من حيث الأداة: ___', accept:['مرسل'], explain:'الأداة مذكورة، فهو <b>مرسل</b>.' },
+        { s:'هو بحرٌ في الجود. — نوعه من حيث الأداة: ___', accept:['مؤكد','مؤكّد'], explain:'الأداة محذوفة، فهو <b>مؤكَّد</b>.' },
+        { s:'النّحو في الكلام كالملح في الطّعام. — نوعه من حيث وجه الشّبه: ___', accept:['مجمل'], explain:'وجه الشّبه محذوف، فهو <b>مجمل</b>.' },
+        { s:'زيدٌ كالأسد في الشّجاعة. — نوعه من حيث وجه الشّبه: ___', accept:['مفصل','مفصّل'], explain:'وجه الشّبه مذكور، فهو <b>مفصَّل</b>.' },
+        { s:'وجهه منيرٌ كالقمر. — تسميته الجامعة: ___', accept:['تام','تشبيه تام'], explain:'ذُكِرت الأداة ووجه الشّبه معًا، فهو <b>تام</b>.' },
+        { s:'محمدٌ أسدٌ. — تسميته الجامعة: ___', accept:['بليغ','تشبيه بليغ'], explain:'حُذِفت الأداة ووجه الشّبه معًا، فهو <b>بليغ</b>.' },
+        { s:'التشبيه التّام يُذكر فيه ___ و ___ معًا.', accept:['وجه الشبه والأداة','الأداة ووجه الشبه'], explain:'التّام تُذكر فيه <b>وجه الشّبه والأداة</b> معًا.' },
+        { s:'التشبيه البليغ يُحذف فيه ___ و ___ معًا.', accept:['وجه الشبه والأداة','الأداة ووجه الشبه'], explain:'البليغ تُحذف فيه <b>وجه الشّبه والأداة</b> معًا.' }
+      ],
+      TF:[
+        { s:'التشبيه المرسل تُحذف فيه الأداة.', v:false, explain:'خطأ: التشبيه المرسل <b>تُذكر</b> فيه الأداة.' },
+        { s:'التشبيه المؤكَّد تُحذف فيه الأداة.', v:true, explain:'صواب: هذا تعريف التشبيه المؤكَّد.' },
+        { s:'التشبيه المفصَّل يُذكر فيه وجه الشّبه.', v:true, explain:'صواب: هذا تعريف التشبيه المفصَّل.' },
+        { s:'التشبيه المجمل يُذكر فيه وجه الشّبه.', v:false, explain:'خطأ: التشبيه المجمل <b>يُحذف</b> فيه وجه الشّبه.' },
+        { s:'التشبيه التّام هو المرسل المفصَّل.', v:true, explain:'صواب: التّام يجمع بين المرسل والمفصَّل.' },
+        { s:'التشبيه البليغ هو المرسل المفصَّل.', v:false, explain:'خطأ: البليغ هو <b>المجمل المؤكَّد</b>، وليس المرسل المفصَّل.' },
+        { s:'محمدٌ أسدٌ مثال على التشبيه البليغ.', v:true, explain:'صواب: حُذِفت منه الأداة ووجه الشّبه معًا.' },
+        { s:'وجهه منيرٌ كالقمر مثال على التشبيه البليغ.', v:false, explain:'خطأ: هو مثال على التشبيه <b>التّام</b>، لأنّ الأداة ووجه الشّبه مذكوران فيه.' }
+      ],
+      EX:[
+        { s:'هو كالبحر كرمًا.', a:'هو', m:'البحر', h:'مرسل' },
+        { s:'هو بحرٌ في الجود.', a:'هو', m:'بحر', h:'مؤكد' },
+        { s:'النّحو في الكلام كالملح في الطّعام.', a:'النحو', m:'الملح', h:'مجمل' },
+        { s:'زيدٌ كالأسد في الشّجاعة.', a:'زيد', m:'الأسد', h:'مفصل' },
+        { s:'وجهه منيرٌ كالقمر.', a:'وجهه', m:'القمر', h:'تام' },
+        { s:'محمدٌ أسدٌ.', a:'محمد', m:'أسد', h:'بليغ' }
+      ]
+    },
+    {
+      id:'ta3bir', title:'التعبير الحقيقي والمجازي', subtitle:'استعمال الكلمة بمعناها<br>الأصلي أو غير الأصلي', badgeColor:'#B7E8B0', icon:'🔀',
+      def:'<b>التعبير الحقيقي:</b> استعمال الكلمة <mark class="g">بمعناها الأصلي</mark>.<br><b>التعبير المجازي:</b> استعمال الكلمة <mark class="y">بمعنى غير معناها الأصلي</mark>.<br><span style="font-size:12.5px">مثال: فلانٌ يتكلّم <mark class="b">بالدُّرِّ</mark> (المعنى الأصلي للدُّرِّ: اللآلئ، وهنا قُصِد الكلمات الفصيحة لا المعنى الأصلي)</span>',
+      video:[{yt:'M8J1OcFkE-E'}],
+      tree:[
+        { title:'التعبير الحقيقي', color:'blue',
+          rule:'هو <mark class="l"><b>استعمال الكلمة بمعناها الأصلي</b></mark> الذي وُضِعت له.',
+          children:[
+            { title:'الأسد', rule:'يُطلَق حقيقةً على <mark class="l"><b>الحيوان المعروف</b></mark>.' },
+            { title:'الغيث', rule:'يُطلَق حقيقةً على <mark class="l"><b>المطر</b></mark>.' },
+            { title:'القمر', rule:'يُطلَق حقيقةً على <mark class="l"><b>الكوكب الذي ينير الأرض ليلًا</b></mark>.' }
+          ]
+        },
+        { title:'التعبير المجازي', color:'green',
+          rule:'هو <mark class="l"><b>استعمال الكلمة بمعنى غير معناها الأصلي</b></mark>؛ وهنا يُقصَد المعنى الفصيح البعيد لا المعنى الأصلي الحرفي.',
+          example:'فلانٌ يتكلّم <b>بالدُّرِّ</b>. (المعنى الأصلي للدُّرِّ: اللآلئ، وهنا قُصِدت الكلمات الفصيحة لا المعنى الأصلي)' },
+        { title:'تطبيق: تمييز التعبيرات', color:'orange',
+          rule:`<div class="mm-summary-list">
+            <b>حقيقي</b> اصطاد الأسد الغزالة — دخلت القسم — وأخرجت أدواتي — وتابعت مع أستاذي.<br>
+            <b>مجازي</b> دخلتِ الزّهرات القسم مبتسمات — زأر الملاكم على خصمه في الحلبة — حدّثنا التاريخ عمّا يجري الآن — واخفض لهما جناح الذّلّ.
+          </div>` },
+        { title:'📌 خلاصة القواعد', color:'gold',
+          rule:`<div class="mm-summary-list">
+            <b>1)</b> التعبير الحقيقي: استعمال الكلمة بمعناها الأصلي الذي وُضِعت له.<br>
+            <b>2)</b> التعبير المجازي: استعمال الكلمة بمعنى غير معناها الأصلي لعلاقة ما.<br>
+            <b>3)</b> الأسد للحيوان، والغيث للمطر، والقمر للكوكب: كلّها تعبيرات حقيقية.<br>
+            <b>4)</b> عند الاستعمال المجازي يُقصَد المعنى الفصيح البعيد لا المعنى الأصلي الحرفي.
+          </div>` }
+      ],
+      MCQ:[
+        { q:'ما هو التعبير الحقيقي؟', options:['استعمال الكلمة بمعناها الأصلي','استعمال الكلمة بمعنى غير معناها الأصلي','تشبيه حُذف أحد طرفيه','لفظ يُطلق ويُراد به لازم معناه'], correct:0, explain:'التعبير الحقيقي هو <b>استعمال الكلمة بمعناها الأصلي</b>.' },
+        { q:'ما هو التعبير المجازي؟', options:['استعمال الكلمة بمعناها الأصلي','استعمال الكلمة بمعنى غير معناها الأصلي','بيان مشاركة شيء لغيره','توافق الفواصل في الحرف الأخير'], correct:1, explain:'التعبير المجازي هو <b>استعمال الكلمة بمعنى غير معناها الأصلي</b>.' },
+        { q:'اصطاد الأسد الغزالة. أيّ تعبير هذا؟', options:['حقيقي','مجازي','لا هذا ولا ذاك','كناية'], correct:0, explain:'كلمة "الأسد" استُعملت بمعناها الأصلي (الحيوان المعروف)، فهو <b>حقيقي</b>.' },
+        { q:'فلانٌ يتكلّم بالدُّرِّ. أيّ تعبير هذا؟', options:['حقيقي','مجازي','استعارة تصريحية فقط','لا شيء مما ذُكر'], correct:1, explain:'قُصِد بـ"الدُّرِّ" الكلام الفصيح لا اللآلئ الحقيقية، فهو <b>مجازي</b>.' },
+        { q:'ما المعنى الأصلي لكلمة "الدُّرِّ"؟', options:['الكلام الفصيح','اللآلئ','الذّهب','الماء الصّافي'], correct:1, explain:'المعنى الأصلي للدُّرِّ هو <b>اللآلئ</b>.' },
+        { q:'دخلتِ الزّهرات القسم مبتسمات. أيّ تعبير هذا؟', options:['حقيقي','مجازي','لا هذا ولا ذاك','طباق'], correct:1, explain:'"الزّهرات" هنا يُقصَد بها التلميذات مجازًا، فهو <b>مجازي</b>.' },
+        { q:'زأر الملاكم على خصمه في الحلبة. أيّ تعبير هذا؟', options:['حقيقي','مجازي','كناية عن صفة','لا شيء مما ذُكر'], correct:1, explain:'الزّئير حقيقةً للأسد، واستُعمل هنا للملاكم مجازًا، فهو <b>مجازي</b>.' },
+        { q:'حدّثنا التاريخ عمّا يجري الآن. أيّ تعبير هذا؟', options:['حقيقي','مجازي','استعارة مصرّح بها فقط','لا شيء مما ذُكر'], correct:1, explain:'التاريخ لا يتحدّث حقيقةً، فهو تعبير <b>مجازي</b>.' },
+        { q:'واخفض لهما جناح الذّلّ. أيّ تعبير هذا؟', options:['حقيقي','مجازي','تعبير خبري فقط','لا شيء مما ذُكر'], correct:1, explain:'لا يوجد جناح حقيقي هنا، فهو تعبير <b>مجازي</b> يدلّ على التّواضع.' },
+        { q:'القمر للكوكب الذي ينير الأرض ليلًا. أيّ تعبير هذا؟', options:['حقيقي','مجازي','كناية عن موصوف','استعارة مكنية'], correct:0, explain:'استُعملت الكلمة بمعناها الأصلي، فهو <b>حقيقي</b>.' }
+      ],
+      FILL:[
+        { s:'اصطاد الأسد الغزالة. — نوع التعبير: ___', accept:['حقيقي'], explain:'استُعملت الكلمة بمعناها الأصلي: <b>حقيقي</b>.' },
+        { s:'دخلتِ الزّهرات القسم مبتسمات. — نوع التعبير: ___', accept:['مجازي'], explain:'استعمال مجازي للزّهرات بمعنى التلميذات: <b>مجازي</b>.' },
+        { s:'زأر الملاكم على خصمه في الحلبة. — نوع التعبير: ___', accept:['مجازي'], explain:'الزّئير هنا مجازي: <b>مجازي</b>.' },
+        { s:'حدّثنا التاريخ عمّا يجري الآن. — نوع التعبير: ___', accept:['مجازي'], explain:'التاريخ لا يتحدّث حقيقة: <b>مجازي</b>.' },
+        { s:'دخلت القسم. — نوع التعبير: ___', accept:['حقيقي'], explain:'استعمال حقيقي مباشر: <b>حقيقي</b>.' },
+        { s:'واخفض لهما جناح الذّلّ. — نوع التعبير: ___', accept:['مجازي'], explain:'لا جناح حقيقي هنا: <b>مجازي</b>.' },
+        { s:'وأخرجت أدواتي. — نوع التعبير: ___', accept:['حقيقي'], explain:'استعمال حقيقي مباشر: <b>حقيقي</b>.' },
+        { s:'وتابعت مع أستاذي. — نوع التعبير: ___', accept:['حقيقي'], explain:'استعمال حقيقي مباشر: <b>حقيقي</b>.' }
+      ],
+      TF:[
+        { s:'التعبير الحقيقي هو استعمال الكلمة بمعناها الأصلي.', v:true, explain:'صواب: هذا تعريف التعبير الحقيقي.' },
+        { s:'التعبير المجازي هو استعمال الكلمة بمعناها الأصلي.', v:false, explain:'خطأ: التعبير المجازي هو استعمال الكلمة <b>بمعنى غير معناها الأصلي</b>.' },
+        { s:'اصطاد الأسد الغزالة تعبير مجازي.', v:false, explain:'خطأ: هو تعبير <b>حقيقي</b>، لأنّ الأسد استُعمل بمعناه الأصلي.' },
+        { s:'زأر الملاكم على خصمه في الحلبة تعبير مجازي.', v:true, explain:'صواب: الزّئير استُعمل هنا مجازًا للملاكم.' },
+        { s:'القمر يُطلَق حقيقة على الكوكب الذي ينير الأرض ليلًا.', v:true, explain:'صواب: هذا هو المعنى الأصلي للقمر.' },
+        { s:'فلانٌ يتكلّم بالدُّرِّ قُصِد فيها المتكلّم اللآلئ الحقيقية.', v:false, explain:'خطأ: قُصِد بها <b>الكلام الفصيح</b> لا اللآلئ الحقيقية.' },
+        { s:'الغيث يُطلَق حقيقة على المطر.', v:true, explain:'صواب: هذا هو المعنى الأصلي للغيث.' },
+        { s:'دخلتِ الزّهرات القسم مبتسمات تعبير حقيقي.', v:false, explain:'خطأ: هو تعبير <b>مجازي</b>؛ "الزّهرات" يُقصَد بها التلميذات.' }
+      ],
+      EX:[
+        { s:'اصطاد الأسد الغزالة.', a:'الأسد', m:'الحيوان المعروف', h:'حقيقي' },
+        { s:'دخلتِ الزّهرات القسم مبتسمات.', a:'الزهرات', m:'التلميذات', h:'مجازي' },
+        { s:'زأر الملاكم على خصمه في الحلبة.', a:'زأر', m:'صاح بقوة وغضب', h:'مجازي' },
+        { s:'حدّثنا التاريخ عمّا يجري الآن.', a:'التاريخ', m:'الأحداث الماضية', h:'مجازي' },
+        { s:'فلانٌ يتكلّم بالدُّرِّ.', a:'الدر', m:'الكلام الفصيح', h:'مجازي' },
+        { s:'واخفض لهما جناح الذّلّ.', a:'جناح', m:'التواضع والرحمة', h:'مجازي' }
+      ]
+    },
+    {
+      id:'istiara', title:'الاستعارة', subtitle:'تشبيه حُذف<br>أحد طرفيه', badgeColor:'#D8C6F0', icon:'🎭',
+      def:'<b>تعريفها:</b> الاستعارة <mark class="y">تشبيهٌ</mark> حُذِف فيه <mark class="g">أحد طرفيه</mark>، ووجه شبهه وأداته وعلاقتها <mark class="b">المشابهة</mark> دائمًا.<br><span style="font-size:12.5px">فالمجاز اللغوي لابدّ له من علاقة تربط بين معنى اللّفظ الحقيقي ومعناه العارض، فإذا كانت هذه العلاقة هي المشابهة سُمّي المجاز استعارة.</span>',
+      video:[{yt:'2JjFkgne2Ng'}],
+      tree:[
+        { title:'الاستعارة المكنيّة', color:'blue',
+          rule:'ما <mark class="l"><b>حُذف فيها المُشَبَّه به</b></mark> ورُمِز له بشيءٍ من لوازمه.',
+          example:'﴿وَاشْتَعَلَ الرَّأْسُ شَيْبًا﴾ — شبّه الرّأس بالوقود، وحذف المُشَبَّه به ورمز له بلازمه "<b>اشتعل</b>"' },
+        { title:'الاستعارة التّصريحيّة', color:'green',
+          rule:'ما <mark class="l"><b>صُرِّح فيها بلفظ المُشَبَّه به</b></mark>.',
+          example:'نَبِّي الطِّينُ ساعةً أنّه طينٌ — شبّه الإنسان بالطّين، وحذف المُشَبَّه وصرّح بلفظ المُشَبَّه به (<b>الطّين</b>)' },
+        { title:'سرّ جمالها', color:'purple',
+          rule:'تُكسِب الاستعارة الكلام أثرًا جماليًّا يتمثّل في:',
+          children:[
+            { title:'التّجسيم', rule:'تشبيه <mark class="l"><b>المادّي بالمعنوي</b></mark> والعكس.' },
+            { title:'التّوضيح', rule:'تشبيه <mark class="l"><b>المادّي بالمادّي</b></mark> والمعنوي بالمعنوي.' },
+            { title:'التّشخيص', rule:'تشبيه <mark class="l"><b>أيّ شيء بإنسان</b></mark>.' }
+          ]
+        },
+        { title:'تطبيق محلول (5 أمثلة)', color:'orange',
+          rule:`<div class="mm-summary-list">
+            <b>1</b> إلى البحر يسعى أم إلى البدر يرتقي: <b>تصريحية</b> — شبّه سيف الدّولة بالبدر تارة وبالبحر تارة أخرى، وصرّح بلفظ المُشَبَّه به.<br>
+            <b>2</b> قتل البخل وأحيا السّماحا: <b>مكنيّة</b> — شبّه البخل والسّماح بالحيّ، ورمز للمُشَبَّه به بلازمه (القتل والإحياء).<br>
+            <b>3</b> يرضى بهدم دينه لبناء دنياه: <b>مكنيّة</b> — شبّه الدّين والدّنيا بالبناء، ورمز بلازمه (البناء والهدم).<br>
+            <b>4</b> ضحك المشيب برأسه فبكى: <b>مكنيّة</b> — شبّه المشيب بالإنسان، ورمز بلازمه (الضّحك).<br>
+            <b>5</b> يصومون عن المعروف ويُفطرون على الفحشاء: <b>مكنيّة</b> — شبّه المعروف والفحشاء بالطّعام، ورمز بلازمه (الصّوم والإفطار).
+          </div>` },
+        { title:'📌 خلاصة القواعد', color:'gold',
+          rule:`<div class="mm-summary-list">
+            <b>1)</b> الاستعارة تشبيه حُذِف أحد طرفيه.<br>
+            <b>2)</b> المكنيّة: حُذف المُشَبَّه به ورُمِز له بشيء من لوازمه.<br>
+            <b>3)</b> التّصريحيّة: صُرِّح فيها بلفظ المُشَبَّه به.<br>
+            <b>4)</b> علاقة الاستعارة دائمًا المشابهة.<br>
+            <b>5)</b> لها ثلاثة أسرار جمالية: التّجسيم، والتّوضيح، والتّشخيص.
+          </div>` }
+      ],
+      MCQ:[
+        { q:'ما تعريف الاستعارة؟', options:['تشبيه حُذف أحد طرفيه ووجه شبهه وأداته وعلاقتها المشابهة دائمًا','لفظ يُطلق ويُراد به لازم معناه','بيان مشاركة شيء لغيره بأداة','توافق الفواصل في الحرف الأخير'], correct:0, explain:'الاستعارة هي <b>تشبيه حُذف أحد طرفيه ووجه شبهه وأداته وعلاقتها المشابهة دائمًا</b>.' },
+        { q:'ما هي علاقة المجاز في الاستعارة دائمًا؟', options:['السّببية','المسبّبية','المشابهة','الجزئية'], correct:2, explain:'علاقة الاستعارة دائمًا <b>المشابهة</b>.' },
+        { q:'الاستعارة المكنيّة هي ما حُذف فيها؟', options:['المُشَبَّه','المُشَبَّه به ورُمِز له بلازمه','الأداة فقط','وجه الشّبه فقط'], correct:1, explain:'المكنيّة ما حُذف فيها <b>المُشَبَّه به ورُمِز له بشيء من لوازمه</b>.' },
+        { q:'الاستعارة التّصريحيّة هي ما ___ فيها بلفظ المُشَبَّه به؟', options:['حُذف','صُرِّح','رُمِز','اختُصر'], correct:1, explain:'التّصريحيّة ما <b>صُرِّح</b> فيها بلفظ المُشَبَّه به.' },
+        { q:'﴿وَاشْتَعَلَ الرَّأْسُ شَيْبًا﴾. ما نوع الاستعارة هنا؟', options:['تصريحية','مكنية','لا استعارة هنا','تشبيه تام'], correct:1, explain:'حُذف المُشَبَّه به (الوقود) ورُمِز له بلازمه "اشتعل"، فهي <b>مكنيّة</b>.' },
+        { q:'قتل البخل وأحيا السّماحا. ما نوع الاستعارة؟', options:['تصريحية','مكنية','لا استعارة هنا','كناية عن صفة'], correct:1, explain:'شُبِّه البخل والسّماح بالحيّ، ورُمِز للمُشَبَّه به بلازمه: <b>مكنيّة</b>.' },
+        { q:'ضحك المشيب برأسه فبكى. ما نوع الاستعارة؟', options:['تصريحية','مكنية','لا استعارة هنا','تشبيه بليغ'], correct:1, explain:'شُبِّه المشيب بالإنسان ورُمِز له بلازمه "الضّحك": <b>مكنيّة</b>.' },
+        { q:'إلى البحر يسعى أم إلى البدر يرتقي. ما نوع الاستعارة؟', options:['تصريحية','مكنية','لا استعارة هنا','طباق'], correct:0, explain:'صُرِّح بلفظ المُشَبَّه به (البحر/البدر): <b>تصريحية</b>.' },
+        { q:'تشبيه المادّي بالمعنوي والعكس هو سرّ جمال يُسمّى؟', options:['التّوضيح','التّجسيم','التّشخيص','الإيجاز'], correct:1, explain:'هذا هو سرّ <b>التّجسيم</b>.' },
+        { q:'تشبيه أيّ شيء بإنسان هو سرّ جمال يُسمّى؟', options:['التّوضيح','التّجسيم','التّشخيص','الإطناب'], correct:2, explain:'هذا هو سرّ <b>التّشخيص</b>.' },
+        { q:'يصومون عن المعروف ويُفطرون على الفحشاء. ما نوع الاستعارة؟', options:['تصريحية','مكنية','لا استعارة هنا','كناية'], correct:1, explain:'شُبِّه المعروف والفحشاء بالطّعام ورُمِز بلازمه (الصّوم والإفطار): <b>مكنيّة</b>.' }
+      ],
+      FILL:[
+        { s:'﴿وَاشْتَعَلَ الرَّأْسُ شَيْبًا﴾. — نوع الاستعارة: ___', accept:['مكنية','مكنيّة'], explain:'حُذف المُشَبَّه به ورُمِز له بلازمه: <b>مكنيّة</b>.' },
+        { s:'قتل البخل وأحيا السّماحا. — نوع الاستعارة: ___', accept:['مكنية','مكنيّة'], explain:'<b>مكنيّة</b> — رُمِز للمُشَبَّه به بلازمه.' },
+        { s:'إلى البحر يسعى أم إلى البدر يرتقي. — نوع الاستعارة: ___', accept:['تصريحية','تصريحيّة'], explain:'صُرِّح بلفظ المُشَبَّه به: <b>تصريحية</b>.' },
+        { s:'يرضى بهدم دينه لبناء دنياه. — نوع الاستعارة: ___', accept:['مكنية','مكنيّة'], explain:'شُبِّه الدّين والدّنيا بالبناء: <b>مكنيّة</b>.' },
+        { s:'ضحك المشيب برأسه فبكى. — نوع الاستعارة: ___', accept:['مكنية','مكنيّة'], explain:'شُبِّه المشيب بالإنسان: <b>مكنيّة</b>.' },
+        { s:'الاستعارة المكنيّة يُحذف فيها ___.', accept:['المشبه به'], explain:'يُحذف فيها <b>المُشَبَّه به</b> ويُرمَز له بلازمه.' },
+        { s:'الاستعارة التّصريحيّة يُصرَّح فيها بلفظ ___.', accept:['المشبه به'], explain:'يُصرَّح فيها بلفظ <b>المُشَبَّه به</b>.' },
+        { s:'تشبيه أيّ شيء بإنسان يُسمّى ___.', accept:['التشخيص'], explain:'يُسمّى <b>التّشخيص</b>.' }
+      ],
+      TF:[
+        { s:'الاستعارة تشبيه حُذف أحد طرفيه.', v:true, explain:'صواب: هذا تعريف الاستعارة.' },
+        { s:'علاقة المجاز في الاستعارة تكون السّببية دائمًا.', v:false, explain:'خطأ: علاقتها <b>المشابهة</b> دائمًا.' },
+        { s:'الاستعارة المكنيّة يُصرَّح فيها بلفظ المُشَبَّه به.', v:false, explain:'خطأ: هذا تعريف <b>التّصريحيّة</b>؛ أمّا المكنيّة فيُحذف فيها المُشَبَّه به.' },
+        { s:'﴿وَاشْتَعَلَ الرَّأْسُ شَيْبًا﴾ استعارة مكنيّة.', v:true, explain:'صواب: حُذف المُشَبَّه به ورُمِز له بلازمه "اشتعل".' },
+        { s:'إلى البحر يسعى أم إلى البدر يرتقي استعارة مكنيّة.', v:false, explain:'خطأ: هي استعارة <b>تصريحية</b>، لأنّه صُرِّح بلفظ المُشَبَّه به.' },
+        { s:'من أسرار جمال الاستعارة: التّجسيم والتّوضيح والتّشخيص.', v:true, explain:'صواب: هذه أسرار جمالها الثّلاثة.' },
+        { s:'التّوضيح هو تشبيه أيّ شيء بإنسان.', v:false, explain:'خطأ: هذا تعريف <b>التّشخيص</b>؛ أمّا التّوضيح فهو تشبيه المادّي بالمادّي والمعنوي بالمعنوي.' },
+        { s:'ضحك المشيب برأسه فبكى استعارة مكنيّة.', v:true, explain:'صواب: شُبِّه المشيب بالإنسان ورُمِز له بلازمه "الضّحك".' }
+      ],
+      EX:[
+        { s:'﴿وَاشْتَعَلَ الرَّأْسُ شَيْبًا﴾.', a:'الرأس', m:'الوقود', h:'مكنية' },
+        { s:'إلى البحر يسعى أم إلى البدر يرتقي.', a:'سيف الدولة', m:'البحر أو البدر', h:'تصريحية' },
+        { s:'قتل البخل وأحيا السّماحا.', a:'البخل والسماح', m:'الحي', h:'مكنية' },
+        { s:'يرضى بهدم دينه لبناء دنياه.', a:'الدين والدنيا', m:'البناء', h:'مكنية' },
+        { s:'ضحك المشيب برأسه فبكى.', a:'المشيب', m:'الإنسان', h:'مكنية' },
+        { s:'يصومون عن المعروف ويُفطرون على الفحشاء.', a:'المعروف والفحشاء', m:'الطعام', h:'مكنية' }
+      ]
+    },
+    {
+      id:'kinaya', title:'الكناية', subtitle:'لفظ يُطلق ويُراد به<br>لازم معناه', badgeColor:'#FFE29A', icon:'🤫',
+      def:'<b>تعريفها:</b> لفظ <mark class="y">يُطلق</mark> ويُراد به <mark class="g">لازم معناه</mark>، مع جواز <mark class="b">إرادة ذلك المعنى</mark>.<br><span style="font-size:12.5px">مثال: حاتم عظيم الرَّماد = عظيم الرّماد نتيجة طهوه للضّيوف، أي كريم. (عظيم الرّماد: كناية عن صفة الكرم)</span>',
+      video:[{yt:'O9uATN0oim0'}],
+      tree:[
+        { title:'كناية عن صفة', color:'blue',
+          rule:'يكون المُكنَّى فيها عن <mark class="l"><b>صفة</b></mark>.',
+          children:[
+            { title:'حاتم عظيم الرَّماد', rule:'كناية عن صفة <mark class="l"><b>الكرم</b></mark>.' },
+            { title:'لا تجعل يدَك مغلولةً إلى عُنُقِك', rule:'كناية عن صفة <mark class="l"><b>البخل</b></mark>.' },
+            { title:'ولا تبسُطها كلَّ البسط فتقعد ملومًا محسورًا', rule:'كناية عن صفة <mark class="l"><b>الإسراف</b></mark>.' },
+            { title:'خالد طويل النِّجاد', rule:'(النِّجاد: حمائل السّيف) كناية عن صفة <mark class="l"><b>الطّول</b></mark>.' }
+          ]
+        },
+        { title:'كناية عن موصوف', color:'green',
+          rule:'يكون المُكنَّى فيها عن <mark class="l"><b>ذاتٍ أو موصوف</b></mark>.',
+          children:[
+            { title:'وحملناه على ذات ألواح ودُسُر', rule:'كناية عن موصوف: <mark class="l"><b>السّفينة</b></mark>.' },
+            { title:'الذَّهب الأسود', rule:'كناية عن موصوف: <mark class="l"><b>البترول</b></mark>.' },
+            { title:'لغة الضَّاد', rule:'كناية عن موصوف: <mark class="l"><b>اللّغة العربية</b></mark>.' }
+          ]
+        },
+        { title:'كناية عن نسبة', color:'orange',
+          rule:'يكون المُكنَّى فيها عن <mark class="l"><b>نسبةٍ</b></mark>.',
+          children:[
+            { title:'"الخيل معقود بنواصيها الخير"', rule:'الخير <mark class="l"><b>منسوب إلى الخيل</b></mark>.' },
+            { title:'المجد بين ثيابك', rule:'المجد <mark class="l"><b>منسوب إلى صاحب الثّياب</b></mark>.' }
+          ]
+        },
+        { title:'📌 خلاصة القواعد', color:'gold',
+          rule:`<div class="mm-summary-list">
+            <b>1)</b> الكناية لفظ يُطلق ويُراد به لازم معناه، مع جواز إرادة ذلك المعنى.<br>
+            <b>2)</b> كناية عن صفة: يُكنّى فيها عن صفة مثل الكرم أو البخل أو الإسراف أو الطّول.<br>
+            <b>3)</b> كناية عن موصوف: يُكنّى فيها عن ذات مثل السّفينة أو البترول أو اللّغة العربية.<br>
+            <b>4)</b> كناية عن نسبة: يُكنّى فيها عن نسبة شيء إلى صاحبه.
+          </div>` }
+      ],
+      MCQ:[
+        { q:'ما تعريف الكناية؟', options:['لفظ يُطلق ويُراد به لازم معناه مع جواز إرادة ذلك المعنى','تشبيه حُذف أحد طرفيه','بيان مشاركة شيء لغيره بأداة','توافق الفواصل في الحرف الأخير'], correct:0, explain:'الكناية <b>لفظ يُطلق ويُراد به لازم معناه، مع جواز إرادة ذلك المعنى</b>.' },
+        { q:'حاتم عظيم الرَّماد. عمّاذا كنّى هذا التّعبير؟', options:['عن صفة الكرم','عن موصوف','عن نسبة','ليس كناية'], correct:0, explain:'كنّى بها عن صفة <b>الكرم</b>.' },
+        { q:'لا تجعل يدَك مغلولةً إلى عُنُقِك. عمّاذا كنّى هذا التّعبير؟', options:['الكرم','البخل','الإسراف','الشّجاعة'], correct:1, explain:'كناية عن صفة <b>البخل</b>.' },
+        { q:'ولا تبسُطها كلَّ البسط فتقعد ملومًا محسورًا. عمّاذا كنّى هذا التّعبير؟', options:['الكرم','البخل','الإسراف','الطّول'], correct:2, explain:'كناية عن صفة <b>الإسراف</b>.' },
+        { q:'خالد طويل النِّجاد. ما المقصود بـ"النِّجاد" هنا؟', options:['السّيف نفسه','حمائل السّيف','الدّرع','الرّمح'], correct:1, explain:'"النِّجاد" هو <b>حمائل السّيف</b>، وطول حمائله كناية عن طول القامة.' },
+        { q:'وحملناه على ذات ألواح ودُسُر. عمّاذا كنّى هذا التّعبير؟', options:['السّفينة','البترول','اللّغة العربية','الخيل'], correct:0, explain:'كناية عن موصوف: <b>السّفينة</b>.' },
+        { q:'"الذَّهب الأسود" كناية عن أيّ موصوف؟', options:['الذّهب الحقيقي','البترول','الفحم','اللّغة العربية'], correct:1, explain:'"الذّهب الأسود" كناية عن <b>البترول</b>.' },
+        { q:'"لغة الضَّاد" كناية عن أيّ موصوف؟', options:['اللّغة الفرنسية','اللّغة العربية','اللّغة الإنجليزية','لغة القرآن فقط'], correct:1, explain:'"لغة الضّاد" كناية عن <b>اللّغة العربية</b> (لأنّ حرف الضّاد يختصّ بها).' },
+        { q:'"الخيل معقود بنواصيها الخير". هذه كناية عن أيّ نوع؟', options:['كناية عن صفة','كناية عن موصوف','كناية عن نسبة','ليست كناية'], correct:2, explain:'هي <b>كناية عن نسبة</b>؛ نُسِب الخير إلى الخيل.' },
+        { q:'"المجد بين ثيابك". هذه كناية عن أيّ نوع؟', options:['كناية عن صفة','كناية عن موصوف','كناية عن نسبة','استعارة'], correct:2, explain:'هي <b>كناية عن نسبة</b>؛ نُسِب المجد إلى صاحب الثّياب.' },
+        { q:'كم أنواع الكناية؟', options:['نوعان','ثلاثة أنواع','أربعة أنواع','خمسة أنواع'], correct:1, explain:'أنواع الكناية <b>ثلاثة</b>: عن صفة، عن موصوف، عن نسبة.' }
+      ],
+      FILL:[
+        { s:'حاتم عظيم الرَّماد. — عمّاذا كنّى هذا التعبير: ___', accept:['الكرم'], explain:'كناية عن صفة <b>الكرم</b>.' },
+        { s:'لا تجعل يدَك مغلولةً إلى عُنُقِك. — عمّاذا كنّى: ___', accept:['البخل'], explain:'كناية عن صفة <b>البخل</b>.' },
+        { s:'ولا تبسُطها كلَّ البسط فتقعد ملومًا محسورًا. — عمّاذا كنّى: ___', accept:['الإسراف'], explain:'كناية عن صفة <b>الإسراف</b>.' },
+        { s:'خالد طويل النِّجاد. — عمّاذا كنّى: ___', accept:['الطول','طويل'], explain:'كناية عن صفة <b>الطّول</b>.' },
+        { s:'وحملناه على ذات ألواح ودُسُر. — عمّاذا كنّى: ___', accept:['السفينة'], explain:'كناية عن موصوف: <b>السّفينة</b>.' },
+        { s:'الذَّهب الأسود. — عمّاذا كنّى: ___', accept:['البترول'], explain:'كناية عن موصوف: <b>البترول</b>.' },
+        { s:'لغة الضَّاد. — عمّاذا كنّى: ___', accept:['اللغة العربية','العربية'], explain:'كناية عن موصوف: <b>اللّغة العربية</b>.' },
+        { s:'"الخيل معقود بنواصيها الخير" — نوع هذه الكناية: ___', accept:['كناية عن نسبة','نسبة'], explain:'<b>كناية عن نسبة</b>؛ نُسِب الخير إلى الخيل.' },
+        { s:'"المجد بين ثيابك" — نوع هذه الكناية: ___', accept:['كناية عن نسبة','نسبة'], explain:'<b>كناية عن نسبة</b>؛ نُسِب المجد إلى صاحب الثّياب.' }
+      ],
+      TF:[
+        { s:'الكناية لفظ يُطلق ويُراد به لازم معناه.', v:true, explain:'صواب: هذا تعريف الكناية.' },
+        { s:'في الكناية يمتنع إرادة المعنى الأصلي للّفظ.', v:false, explain:'خطأ: في الكناية <b>يجوز</b> إرادة المعنى الأصلي أيضًا، بخلاف المجاز.' },
+        { s:'حاتم عظيم الرَّماد كناية عن صفة الكرم.', v:true, explain:'صواب: كثرة الرّماد نتيجة كثرة الطّهي للضّيوف، فهي كناية عن الكرم.' },
+        { s:'"الذَّهب الأسود" كناية عن موصوف هو الفحم.', v:false, explain:'خطأ: "الذّهب الأسود" كناية عن <b>البترول</b>، لا الفحم.' },
+        { s:'خالد طويل النِّجاد كناية عن نسبة.', v:false, explain:'خطأ: هي <b>كناية عن صفة</b> (الطّول)، وليست كناية عن نسبة.' },
+        { s:'"الخيل معقود بنواصيها الخير" كناية عن نسبة.', v:true, explain:'صواب: نُسِب فيها الخير إلى الخيل.' },
+        { s:'أنواع الكناية ثلاثة: عن صفة، وعن موصوف، وعن نسبة.', v:true, explain:'صواب: هذه أنواع الكناية الثّلاثة.' },
+        { s:'لغة الضَّاد كناية عن صفة الفصاحة.', v:false, explain:'خطأ: هي <b>كناية عن موصوف</b> هو اللّغة العربية، لا كناية عن صفة.' }
+      ],
+      EX:[
+        { s:'حاتم عظيم الرَّماد.', a:'عظيم الرماد', m:'الكرم', h:'كناية عن صفة' },
+        { s:'لا تجعل يدَك مغلولةً إلى عُنُقِك.', a:'يدك مغلولة', m:'البخل', h:'كناية عن صفة' },
+        { s:'خالد طويل النِّجاد.', a:'طويل النجاد', m:'الطول', h:'كناية عن صفة' },
+        { s:'وحملناه على ذات ألواح ودُسُر.', a:'ذات ألواح ودسر', m:'السفينة', h:'كناية عن موصوف' },
+        { s:'الذَّهب الأسود.', a:'الذهب الأسود', m:'البترول', h:'كناية عن موصوف' },
+        { s:'لغة الضَّاد.', a:'لغة الضاد', m:'اللغة العربية', h:'كناية عن موصوف' },
+        { s:'الخيل معقود بنواصيها الخير.', a:'الخير', m:'الخيل', h:'كناية عن نسبة' },
+        { s:'المجد بين ثيابك.', a:'المجد', m:'صاحب الثياب', h:'كناية عن نسبة' }
+      ]
+    },
+    {
+      id:'khabar-inshaa', title:'الأسلوب الخبري والأسلوب الإنشائي', subtitle:'ما يحتمل الصدق والكذب<br>وما لا يحتملهما', badgeColor:'#FFCA9B', icon:'💬',
+      def:'<b>الأسلوب الخبري:</b> ما <mark class="g">يحتمِل الصدق أو الكذب</mark>، ويصحُّ أن يُقال لقائله صادقٌ أو كاذب.<br><b>الأسلوب الإنشائيّ:</b> ما <mark class="y">لا يحتمِل</mark> الصدق أو الكذب، ولا يصحُّ أن يُقال لقائله صادقٌ أو كاذب.<br><span style="font-size:12.5px">مثال خبري: خالدٌ يُكرِمُ الضَّيفَ. — مثال إنشائي: أَدِّ واجبَك.</span>',
+      video:[{yt:'eg01qV_iQ6Y'}],
+      tree:[
+        { title:'الأسلوب الخبري', color:'blue',
+          rule:'هو ما <mark class="l"><b>يحتمِل الصّدق أو الكَذِب</b></mark>، ويصحُّ أن يُقال لقائله صادقٌ أو كاذب.',
+          example:'خالدٌ يُكرِمُ الضَّيفَ، ويرعى حقّ الجار. (يمكننا أن نقول عن هذا الخبر: صادقٌ أو كاذب)' },
+        { title:'الأسلوب الإنشائيّ', color:'green',
+          rule:'هو ما <mark class="l"><b>لا يحتمِل الصّدق أو الكَذِب</b></mark>، ولا يصحُّ أن يُقال لقائله صادقٌ أو كاذب.',
+          example:'أَدِّ واجبَك، ما أجملَ الإحسان. (المثال الأوّل طلب، والثّاني تعجُّبٌ، وهما لا يحتملان صدقًا ولا كذبًا)' },
+        { title:'الإنشاء الطّلبي', color:'purple',
+          rule:'ما يُطلب به <mark class="l"><b>حصول شيءٍ لم يكُن حاصلًا</b></mark> وقت الطّلب، ويكون بصيغة:',
+          children:[
+            { title:'الأمر', rule:'مثل: أَدِّ واجبَك.' },
+            { title:'النَّهي', rule:'مثل: لا تُهمِل واجبَك.' },
+            { title:'الاستفهام', rule:'مثل: هل أدّيتَ واجبَك؟' },
+            { title:'التمنّي', rule:'مثل: ليتني أدّيتُ واجبي.' },
+            { title:'النِّداء', rule:'مثل: يا خالدُ، أَدِّ واجبَك.' }
+          ]
+        },
+        { title:'الإنشاء غير الطّلبي', color:'orange',
+          rule:'ما <mark class="l"><b>لا يُطلب به حصول شيء</b></mark>، وله صِيَغٌ كثيرة منها:',
+          children:[
+            { title:'التّعجُّب', rule:'مثل: ما أصدَقَك.' },
+            { title:'القَسَم', rule:'مثل: والله لأجتَهِدَنَّ.' },
+            { title:'المدح', rule:'مثل: نعمَ الخَلَّةُ الشّجاعة.' },
+            { title:'الذَمّ', rule:'مثل: بئسَ رجُلًا الجَبانُ.' },
+            { title:'التَّرجّي', rule:'مثل: لعلّ المريضَ يُشفى.' }
+          ]
+        },
+        { title:'📌 خلاصة القواعد', color:'gold',
+          rule:`<div class="mm-summary-list">
+            <b>1)</b> الأسلوب الخبري يحتمل الصّدق أو الكَذِب، ويصحّ وصف قائله بصادق أو كاذب.<br>
+            <b>2)</b> الأسلوب الإنشائيّ لا يحتمل الصّدق أو الكَذِب.<br>
+            <b>3)</b> الإنشاء الطّلبي: يُطلب به حصول شيء لم يكن حاصلًا، وله خمس صيغ: الأمر، النّهي، الاستفهام، التمنّي، النّداء.<br>
+            <b>4)</b> الإنشاء غير الطّلبي: لا يُطلب به حصول شيء، ومن صيغه: التّعجُّب، القَسَم، المدح، الذَمّ، التَّرجّي.
+          </div>` }
+      ],
+      MCQ:[
+        { q:'ما تعريف الأسلوب الخبري؟', options:['ما يحتمل الصدق أو الكذب','ما لا يحتمل الصدق أو الكذب','ما يُطلب به حصول شيء فقط','لفظ يطلق ويراد به لازم معناه'], correct:0, explain:'الأسلوب الخبري هو <b>ما يحتمل الصّدق أو الكَذِب</b>.' },
+        { q:'ما تعريف الأسلوب الإنشائيّ؟', options:['ما يحتمل الصدق أو الكذب','ما لا يحتمل الصدق أو الكذب','بيان مشاركة شيء لغيره','تشبيه حُذف أحد طرفيه'], correct:1, explain:'الأسلوب الإنشائيّ هو <b>ما لا يحتمل الصّدق أو الكَذِب</b>.' },
+        { q:'خالدٌ يُكرِمُ الضَّيفَ، ويرعى حقّ الجار. أيّ أسلوب هذا؟', options:['خبري','إنشائي طلبي','إنشائي غير طلبي','لا هذا ولا ذاك'], correct:0, explain:'يمكن وصفه بصادق أو كاذب، فهو <b>خبري</b>.' },
+        { q:'أَدِّ واجبَك. أيّ أسلوب هذا؟', options:['خبري','إنشائي طلبي','إنشائي غير طلبي','لا هذا ولا ذاك'], correct:1, explain:'أمرٌ يُطلب به حصول شيء، فهو <b>إنشائي طلبي</b>.' },
+        { q:'ما أجملَ الإحسان. أيّ أسلوب هذا؟', options:['خبري','إنشائي طلبي','إنشائي غير طلبي','لا هذا ولا ذاك'], correct:2, explain:'تعجُّبٌ لا يُطلب به حصول شيء، فهو <b>إنشائي غير طلبي</b>.' },
+        { q:'كم صيغ الإنشاء الطّلبي؟', options:['ثلاث صيغ','أربع صيغ','خمس صيغ','ستّ صيغ'], correct:2, explain:'صيغ الإنشاء الطّلبي <b>خمس</b>: الأمر، النّهي، الاستفهام، التمنّي، النّداء.' },
+        { q:'ليتني أدّيتُ واجبي. أيّ صيغة من صيغ الإنشاء الطّلبي؟', options:['الأمر','النّهي','التمنّي','النّداء'], correct:2, explain:'هذه صيغة <b>التمنّي</b>.' },
+        { q:'والله لأجتَهِدَنَّ. أيّ صيغة من صيغ الإنشاء غير الطّلبي؟', options:['التّعجُّب','القَسَم','المدح','التَّرجّي'], correct:1, explain:'هذه صيغة <b>القَسَم</b>.' },
+        { q:'نعمَ الخَلَّةُ الشّجاعة. أيّ صيغة من صيغ الإنشاء غير الطّلبي؟', options:['المدح','الذَمّ','التّعجُّب','التَّرجّي'], correct:0, explain:'هذه صيغة <b>المدح</b>.' },
+        { q:'بئسَ رجُلًا الجَبانُ. أيّ صيغة من صيغ الإنشاء غير الطّلبي؟', options:['المدح','الذَمّ','القَسَم','التمنّي'], correct:1, explain:'هذه صيغة <b>الذَمّ</b>.' },
+        { q:'لعلّ المريضَ يُشفى. أيّ صيغة من صيغ الإنشاء غير الطّلبي؟', options:['التّعجُّب','القَسَم','المدح','التَّرجّي'], correct:3, explain:'هذه صيغة <b>التَّرجّي</b>.' },
+        { q:'الإنشاء الطّلبي هو ما يُطلب به؟', options:['حصول شيء حاصل من قبل','حصول شيء لم يكن حاصلًا وقت الطّلب','تأكيد معنى موجود','لا شيء ممّا ذُكر'], correct:1, explain:'الإنشاء الطّلبي يُطلب به <b>حصول شيء لم يكن حاصلًا وقت الطّلب</b>.' }
+      ],
+      FILL:[
+        { s:'خالدٌ يُكرِمُ الضَّيفَ، ويرعى حقّ الجار. — نوع الأسلوب: ___', accept:['خبري'], explain:'يحتمل الصّدق أو الكذب: <b>خبري</b>.' },
+        { s:'أَدِّ واجبَك. — نوع الأسلوب: ___', accept:['إنشائي طلبي','طلبي'], explain:'أمر يُطلب به حصول شيء: <b>إنشائي طلبي</b>.' },
+        { s:'ما أجملَ الإحسان. — نوع الأسلوب: ___', accept:['إنشائي غير طلبي','غير طلبي'], explain:'تعجُّب: <b>إنشائي غير طلبي</b>.' },
+        { s:'هل أدّيتَ واجبَك؟ — صيغة الطّلب هنا: ___', accept:['الاستفهام'], explain:'الصّيغة هي <b>الاستفهام</b>.' },
+        { s:'يا خالدُ، أَدِّ واجبَك. — صيغة الطّلب هنا: ___', accept:['النداء'], explain:'الصّيغة هي <b>النّداء</b>.' },
+        { s:'ما أصدَقَك. — صيغة الإنشاء غير الطّلبي هنا: ___', accept:['التعجب'], explain:'الصّيغة هي <b>التّعجُّب</b>.' },
+        { s:'والله لأجتَهِدَنَّ. — صيغة الإنشاء غير الطّلبي هنا: ___', accept:['القسم'], explain:'الصّيغة هي <b>القَسَم</b>.' },
+        { s:'نعمَ الخَلَّةُ الشّجاعة. — صيغة الإنشاء غير الطّلبي هنا: ___', accept:['المدح'], explain:'الصّيغة هي <b>المدح</b>.' },
+        { s:'بئسَ رجُلًا الجَبانُ. — صيغة الإنشاء غير الطّلبي هنا: ___', accept:['الذم'], explain:'الصّيغة هي <b>الذَمّ</b>.' },
+        { s:'لعلّ المريضَ يُشفى. — صيغة الإنشاء غير الطّلبي هنا: ___', accept:['الترجي'], explain:'الصّيغة هي <b>التَّرجّي</b>.' }
+      ],
+      TF:[
+        { s:'الأسلوب الخبري يحتمل الصّدق أو الكَذِب.', v:true, explain:'صواب: هذا تعريف الأسلوب الخبري.' },
+        { s:'الأسلوب الإنشائيّ يحتمل الصّدق أو الكَذِب.', v:false, explain:'خطأ: الأسلوب الإنشائيّ <b>لا يحتمل</b> الصّدق أو الكَذِب.' },
+        { s:'خالدٌ يُكرِمُ الضَّيفَ أسلوب إنشائي.', v:false, explain:'خطأ: هو أسلوب <b>خبري</b>، لأنّه يحتمل الصّدق أو الكذب.' },
+        { s:'صيغ الإنشاء الطّلبي خمس: الأمر، النّهي، الاستفهام، التمنّي، النّداء.', v:true, explain:'صواب: هذه صيغ الإنشاء الطّلبي.' },
+        { s:'التّعجُّب من صيغ الإنشاء الطّلبي.', v:false, explain:'خطأ: التّعجُّب من صيغ الإنشاء <b>غير الطّلبي</b>.' },
+        { s:'القَسَم والمدح والذَمّ والتَّرجّي من صيغ الإنشاء غير الطّلبي.', v:true, explain:'صواب: هذه من صيغ الإنشاء غير الطّلبي.' },
+        { s:'الإنشاء الطّلبي يُطلب به حصول شيء لم يكن حاصلًا وقت الطّلب.', v:true, explain:'صواب: هذا تعريف الإنشاء الطّلبي.' },
+        { s:'ما أجملَ الإحسان مثال على أسلوب خبري.', v:false, explain:'خطأ: هو مثال على أسلوب <b>إنشائي غير طلبي</b> (تعجُّب).' }
+      ],
+      EX:[
+        { s:'خالدٌ يُكرِمُ الضَّيفَ، ويرعى حقّ الجار.', a:'خبري', m:'صادق أو كاذب', h:'أسلوب خبري' },
+        { s:'أَدِّ واجبَك.', a:'الأمر', m:'إنشائي طلبي', h:'الأمر' },
+        { s:'هل أدّيتَ واجبَك؟', a:'الاستفهام', m:'إنشائي طلبي', h:'الاستفهام' },
+        { s:'ما أجملَ الإحسان.', a:'التعجب', m:'إنشائي غير طلبي', h:'التعجب' },
+        { s:'والله لأجتَهِدَنَّ.', a:'القسم', m:'إنشائي غير طلبي', h:'القسم' },
+        { s:'لعلّ المريضَ يُشفى.', a:'الترجي', m:'إنشائي غير طلبي', h:'الترجي' }
+      ]
+    },
+    {
+      id:'muhassinat', title:'المحسّنات البديعيّة', subtitle:'تزيين الألفاظ والمعاني<br>وتحسينهما', badgeColor:'#C7E8CA', icon:'✨',
+      def:'<b>تعريفها:</b> تهدف المحسِّنات البديعيّة إلى <mark class="y">تزيين الألفاظ أو المعاني</mark> أو تحسينهما، وتنقسم إلى قسمين: <mark class="g">محسِّنات لفظيّة</mark> و<mark class="b">محسِّنات معنويّة</mark>.',
+      video:[{yt:'uJE-4XUHBOg'}],
+      tree:[
+        { title:'المحسِّنات اللّفظيّة: الجناس', color:'blue',
+          rule:'تشابُه الكلمتين في <mark class="l"><b>اللّفظ مع اختلاف المعنى</b></mark>، ويكون في: نوع الحروف، وشكلها، وعددها، وترتيبها.',
+          children:[
+            { title:'جناس تامّ', rule:'ما اتّفق فيه اللّفظان في <mark class="l"><b>أربعة أمور</b></mark>: نوع الحروف، وشكلها، وعددها، وترتيبها.', example:'صلّيتُ المغربَ في المغرِب (المغرب الأولى: الصّلاة، والثّانية: البلد)' },
+            { title:'جناس ناقص', rule:'ما <mark class="l"><b>اختلف</b></mark> فيه اللّفظان في أحد الأمور الأربعة المتقدّمة.', example:'﴿فَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ * وَأَمَّا السَّائِلَ فَلَا تَنْهَرْ﴾ (تَقهَر/تَنهَر) — ذهبَ يونس إلى تُونس' }
+          ]
+        },
+        { title:'المحسِّنات اللّفظيّة: السّجْع', color:'green',
+          rule:'هو <mark class="l"><b>توافُقُ الفواصلِ في الحرف الأخير</b></mark>، وأفضلُه ما تساوَت فِقَرُه.',
+          example:'الإنسان بآدابِه، لا بثيابِه. — الحُرُّ إذا وعَدَ وفى، وإذا أعان كفى، وإذا ملَكَ عفا. — «ربَّ تَقَبَّلْ تَوْبَتِي، وَاغْسِلْ حَوْبَتِي، وَأَجِبْ دَعْوَتِي، وَثَبِّتْ حُجَّتِي»' },
+        { title:'المحسِّنات المعنويّة: الطّباق', color:'purple',
+          rule:'أن يجتمع <mark class="l"><b>اللّفظ وضدُّه</b></mark> في الكلام، ويكون بين الأسماء والأفعال والحروف.',
+          example:'﴿وَجَعَلْنَا اللَّيْلَ وَالنَّهَارَ آيَتَيْنِ﴾' },
+        { title:'أنواع الطّباق', color:'orange',
+          rule:'ينقسم الطّباق إلى نوعين بحسب اتّفاق أو اختلاف الضّدّين إيجابًا وسلبًا:',
+          children:[
+            { title:'طباق إيجاب', rule:'لا يختلف فيه الضّدّان إيجابًا وسلبًا، ويكون بين: <mark class="l"><b>حرف وحرف</b></mark> (﴿وَلَهُنَّ مِثْلُ الَّذِي عَلَيْهِنَّ﴾)، أو <mark class="l"><b>فعل وفعل</b></mark> (﴿أَمَاتَ وَأَحْيَا﴾)، أو <mark class="l"><b>اسم واسم</b></mark> (اللَّيل والنَّهار).', example:'خير المال عينٌ ساهرة، لعين نائمة' },
+            { title:'طباق سلب', rule:'ما اختلف فيه الضّدّان إيجابًا وسلبًا، فكان أحدهما <mark class="l"><b>مُثبتًا والآخر منفيًّا</b></mark>.', example:'أُحبّ النَّجاح ولا أُحبّ الكسل — ﴿هَلْ يَسْتَوِي الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لَا يَعْلَمُونَ﴾' }
+          ]
+        },
+        { title:'تطبيق محلول (7 أمثلة)', color:'teal',
+          rule:`<div class="mm-summary-list">
+            <b>1</b> يقيني/ يقيني: جناس تام.<br>
+            <b>2</b> أبيض/ أسود: طباق إيجاب.<br>
+            <b>3</b> بلى/ ما بليت: طباق سلب.<br>
+            <b>4</b> توبتي/ دعوتي: سجع.<br>
+            <b>5</b> منفقًا/ ممسكًا: طباق إيجاب.<br>
+            <b>6</b> الصّفائح/ الصّحائف: جناس ناقص.<br>
+            <b>7</b> اجعلنا/ لا تجعلنا: طباق سلب.
+          </div>` },
+        { title:'📌 خلاصة القواعد', color:'gold',
+          rule:`<div class="mm-summary-list">
+            <b>1)</b> المحسِّنات البديعيّة تُزيّن الألفاظ أو المعاني، وتنقسم إلى لفظيّة ومعنويّة.<br>
+            <b>2)</b> الجناس تامّ إن اتّفق اللّفظان في نوع الحروف وشكلها وعددها وترتيبها، وناقص إن اختلفا في أحدها.<br>
+            <b>3)</b> السّجع توافُق الفواصل في الحرف الأخير.<br>
+            <b>4)</b> الطّباق اجتماع اللّفظ وضدّه، ويكون بين الأسماء والأفعال والحروف.<br>
+            <b>5)</b> طباق الإيجاب لا يختلف فيه الضّدّان إيجابًا وسلبًا، وطباق السّلب يكون أحد ضدّيه مثبتًا والآخر منفيًّا.
+          </div>` }
+      ],
+      MCQ:[
+        { q:'إلامَ تهدف المحسِّنات البديعيّة؟', options:['تزيين الألفاظ أو المعاني وتحسينهما','بيان مشاركة شيء لغيره','حذف أحد طرفي التشبيه','توضيح المتبوع بلا واسطة'], correct:0, explain:'تهدف إلى <b>تزيين الألفاظ أو المعاني أو تحسينهما</b>.' },
+        { q:'إلامَ تنقسم المحسِّنات البديعيّة؟', options:['لفظيّة ومعنويّة','خبريّة وإنشائيّة','حقيقيّة ومجازيّة','تامّة وناقصة فقط'], correct:0, explain:'تنقسم إلى <b>محسِّنات لفظيّة ومحسِّنات معنويّة</b>.' },
+        { q:'ما تعريف الجناس؟', options:['تشابُه الكلمتين في اللّفظ مع اختلاف المعنى','توافُق الفواصل في الحرف الأخير','اجتماع اللّفظ وضدّه','لفظ يطلق ويراد به لازم معناه'], correct:0, explain:'الجناس <b>تشابُه الكلمتين في اللّفظ مع اختلاف المعنى</b>.' },
+        { q:'صلّيتُ المغربَ في المغرِب. ما نوع الجناس هنا؟', options:['جناس تامّ','جناس ناقص','لا جناس هنا','سجع'], correct:0, explain:'اتّفق اللّفظان في الحروف نوعًا وشكلًا وعددًا وترتيبًا، فهو <b>جناس تامّ</b>.' },
+        { q:'﴿فَلَا تَقْهَرْ ... فَلَا تَنْهَرْ﴾. ما نوع الجناس هنا؟', options:['جناس تامّ','جناس ناقص','سجع فقط','لا جناس هنا'], correct:1, explain:'اختلف اللّفظان في بعض الحروف، فهو <b>جناس ناقص</b>.' },
+        { q:'ما تعريف السّجع؟', options:['توافُق الفواصل في الحرف الأخير','تشابُه الكلمتين في اللّفظ','اجتماع اللّفظ وضدّه','تشبيه حُذف أحد طرفيه'], correct:0, explain:'السّجع <b>توافُق الفواصل في الحرف الأخير</b>.' },
+        { q:'الإنسان بآدابِه، لا بثيابِه. أيّ محسّن بديعي هذا؟', options:['جناس','سجع','طباق إيجاب','طباق سلب'], correct:1, explain:'توافقت الفاصلتان في الحرف الأخير (الباء والهاء): <b>سجع</b>.' },
+        { q:'ما تعريف الطّباق؟', options:['اجتماع اللّفظ وضدّه في الكلام','تشابُه الكلمتين في اللّفظ','توافُق الفواصل في الحرف الأخير','بيان مشاركة شيء لغيره'], correct:0, explain:'الطّباق <b>اجتماع اللّفظ وضدّه في الكلام</b>.' },
+        { q:'﴿وَجَعَلْنَا اللَّيْلَ وَالنَّهَارَ آيَتَيْنِ﴾. ما نوع هذا الطّباق؟', options:['طباق إيجاب بين اسمين','طباق سلب','جناس تامّ','سجع'], correct:0, explain:'اجتمع اسمان متضادّان دون نفي: <b>طباق إيجاب</b>.' },
+        { q:'﴿وَأَنَّهُ هُوَ أَمَاتَ وَأَحْيَا﴾. الطّباق هنا بين؟', options:['حرف وحرف','فعل وفعل','اسم واسم','لا طباق هنا'], correct:1, explain:'الطّباق هنا بين <b>فعلين</b>: أمات وأحيا.' },
+        { q:'أُحبّ النَّجاح ولا أُحبّ الكسل. ما نوع هذا الطّباق؟', options:['طباق إيجاب','طباق سلب','جناس ناقص','سجع'], correct:1, explain:'أحد الضدّين مثبت (أحب) والآخر منفي (لا أحب): <b>طباق سلب</b>.' },
+        { q:'ما الفرق الجوهري بين طباق الإيجاب وطباق السّلب؟', options:['لا فرق بينهما','طباق الإيجاب لا يختلف فيه الضدّان إيجابًا وسلبًا، وطباق السّلب يكون أحدهما مثبتًا والآخر منفيًّا','طباق السّلب لا يحتاج ضدّين','طباق الإيجاب يكون بالحروف فقط'], correct:1, explain:'طباق الإيجاب <b>لا يختلف فيه الضّدّان إيجابًا وسلبًا</b>، أمّا طباق السّلب فيكون أحدهما مثبتًا والآخر منفيًّا.' }
+      ],
+      FILL:[
+        { s:'صلّيتُ المغربَ في المغرِب. — نوع المحسّن: ___', accept:['جناس تام'], explain:'اتّفق اللّفظان في كلّ شيء: <b>جناس تامّ</b>.' },
+        { s:'ذهبَ يونس إلى تُونس. — نوع المحسّن: ___', accept:['جناس ناقص'], explain:'اختلف اللّفظان في بعض الحروف: <b>جناس ناقص</b>.' },
+        { s:'الحُرُّ إذا وعَدَ وفى، وإذا أعان كفى، وإذا ملَكَ عفا. — نوع المحسّن: ___', accept:['سجع'], explain:'توافقت الفواصل في الحرف الأخير: <b>سجع</b>.' },
+        { s:'﴿وَجَعَلْنَا اللَّيْلَ وَالنَّهَارَ آيَتَيْنِ﴾. — نوع المحسّن: ___', accept:['طباق إيجاب','طباق'], explain:'اجتمع اسمان متضادّان دون نفي: <b>طباق إيجاب</b>.' },
+        { s:'أُحبّ النَّجاح ولا أُحبّ الكسل. — نوع المحسّن: ___', accept:['طباق سلب'], explain:'أحد الضدّين مثبت والآخر منفي: <b>طباق سلب</b>.' },
+        { s:'يقيني/ يقيني — نوع المحسّن: ___', accept:['جناس تام'], explain:'تكرار اللفظ نفسه بمعنيين: <b>جناس تامّ</b>.' },
+        { s:'أبيض/ أسود — نوع المحسّن: ___', accept:['طباق إيجاب'], explain:'ضدّان دون نفي: <b>طباق إيجاب</b>.' },
+        { s:'بلى/ ما بليت — نوع المحسّن: ___', accept:['طباق سلب'], explain:'أحدهما منفي بـ"ما": <b>طباق سلب</b>.' },
+        { s:'الصّفائح/ الصّحائف — نوع المحسّن: ___', accept:['جناس ناقص'], explain:'اختلاف في ترتيب الحروف: <b>جناس ناقص</b>.' },
+        { s:'التّوافق بين الفواصل في الحرف الأخير يُسمّى ___.', accept:['السجع','سجع'], explain:'يُسمّى <b>السّجع</b>.' }
+      ],
+      TF:[
+        { s:'المحسِّنات البديعيّة تنقسم إلى محسِّنات لفظيّة ومحسِّنات معنويّة.', v:true, explain:'صواب: هذا تقسيمها الأساسي.' },
+        { s:'الجناس التامّ ما اختلف فيه اللّفظان في أحد الأمور الأربعة.', v:false, explain:'خطأ: هذا تعريف الجناس <b>النّاقص</b>؛ أمّا التامّ فيتّفق فيه اللّفظان في الأمور الأربعة كلّها.' },
+        { s:'السّجع هو توافُق الفواصل في الحرف الأخير.', v:true, explain:'صواب: هذا تعريف السّجع.' },
+        { s:'الطّباق هو اجتماع اللّفظ وضدّه في الكلام.', v:true, explain:'صواب: هذا تعريف الطّباق.' },
+        { s:'الطّباق يكون بين الأسماء فقط.', v:false, explain:'خطأ: يكون الطّباق بين <b>الأسماء والأفعال والحروف</b>.' },
+        { s:'طباق الإيجاب يكون أحد ضدّيه مثبتًا والآخر منفيًّا.', v:false, explain:'خطأ: هذا تعريف طباق <b>السّلب</b>؛ أمّا طباق الإيجاب فلا يختلف فيه الضدّان إيجابًا وسلبًا.' },
+        { s:'صلّيتُ المغربَ في المغرِب مثال على جناس تامّ.', v:true, explain:'صواب: اتّفق اللّفظان في كلّ شيء واختلف المعنى.' },
+        { s:'أُحبّ النَّجاح ولا أُحبّ الكسل مثال على طباق إيجاب.', v:false, explain:'خطأ: هو مثال على طباق <b>سلب</b>، لأنّ أحد الضدّين منفيّ.' }
+      ],
+      EX:[
+        { s:'صلّيتُ المغربَ في المغرِب.', a:'المغرب الصلاة', m:'المغرب البلد', h:'جناس تام' },
+        { s:'ذهبَ يونس إلى تُونس.', a:'يونس', m:'تونس', h:'جناس ناقص' },
+        { s:'الحُرُّ إذا وعَدَ وفى، وإذا أعان كفى، وإذا ملَكَ عفا.', a:'وفى', m:'كفى وعفا', h:'سجع' },
+        { s:'وجعلنا الليل والنهار آيتين.', a:'الليل', m:'النهار', h:'طباق إيجاب' },
+        { s:'أُحبّ النَّجاح ولا أُحبّ الكسل.', a:'أحب', m:'لا أحب', h:'طباق سلب' },
+        { s:'اللهم أعط منفقًا خلفًا وأعط ممسكًا تلفًا.', a:'منفقا', m:'ممسكا', h:'طباق إيجاب' }
+      ]
+    },
+    {
+      id:'faida-balaghiya', title:'الفائدة البلاغية والجمالية', subtitle:'لكل ظاهرة بلاغية<br>فائدة جمالية', badgeColor:'#F0D9A8', icon:'💎',
+      def:'<b>الفكرة:</b> لكلّ ظاهرة بلاغية <mark class="y">فائدة جمالية</mark> تخدم بها المعنى أو تُزيّن اللّفظ أو تُثير المتلقّي.<br><span style="font-size:12.5px">فالمحسِّنات المعنويّة تُبرز المعنى بالتّضاد، والمحسِّنات اللّفظيّة تُعطي جرسًا موسيقيًّا، والأساليب الخبرية والإنشائية لكلٍّ منها وظيفتها الخاصّة.</span>',
+      video:[],
+      tree:[
+        { title:'محسِّنات معنوية (الطّباق والمقابلة)', color:'gold',
+          rule:'فائدتها: <mark class="l"><b>إبراز المعنى وتوضيحه وتأكيده بالتّضاد</b></mark>.',
+          example:'"وبضدّها تتبيّن الأشياء"' },
+        { title:'الاقتباس', color:'blue',
+          rule:'فائدته: <mark class="l"><b>تأكيد المعنى</b></mark>، ويدلّ على <mark class="l"><b>ثقافة (الشّاعر/الكاتب) الدّينيّة</b></mark>.' },
+        { title:'الجناس والسّجع والتّصريع', color:'green',
+          rule:'فائدتها: <mark class="l"><b>إعطاء جرس موسيقي</b></mark> يطرب له الآذان، وتسعد به النّفوس.' },
+        { title:'الأساليب الخبرية', color:'purple',
+          rule:'فائدتها: <mark class="l"><b>تقرير المعنى وتوضيحه</b></mark>.' },
+        { title:'الأساليب الإنشائية', color:'orange',
+          rule:'فائدتها: <mark class="l"><b>جذب انتباه السّامع</b></mark>، وإثارة ذهنه وتشويقه.' },
+        { title:'الإيجاز والمساواة والإطناب', color:'teal',
+          rule:'فائدتها المشتركة: <mark class="l"><b>إثارة العقل، وتحريك الذّهن، وإمتاع النّفس، والقوّة في التّعبير</b></mark>.',
+          children:[
+            { title:'الإيجاز', rule:'اللّفظ <mark class="l"><b>أقلّ</b></mark> من المعنى.' },
+            { title:'المساواة', rule:'اللّفظ <mark class="l"><b>يساوي</b></mark> المعنى.' },
+            { title:'الإطناب', rule:'اللّفظ <mark class="l"><b>أكثر</b></mark> من المعنى.' }
+          ]
+        },
+        { title:'📌 خلاصة القواعد', color:'brown',
+          rule:`<div class="mm-summary-list">
+            <b>1)</b> الطّباق والمقابلة: إبراز المعنى وتوضيحه وتأكيده بالتّضاد.<br>
+            <b>2)</b> الاقتباس: تأكيد المعنى، ودلالة على الثّقافة الدّينية.<br>
+            <b>3)</b> الجناس والسّجع والتّصريع: جرس موسيقي يُطرب الآذان ويُسعد النّفوس.<br>
+            <b>4)</b> الأساليب الخبرية: تقرير المعنى وتوضيحه.<br>
+            <b>5)</b> الأساليب الإنشائية: جذب انتباه السّامع وإثارة ذهنه وتشويقه.<br>
+            <b>6)</b> الإيجاز (لفظ أقلّ) والمساواة (لفظ يساوي) والإطناب (لفظ أكثر): تُثير العقل وتُحرّك الذّهن وتُمتع النّفس وتُقوّي التّعبير.
+          </div>` }
+      ],
+      MCQ:[
+        { q:'ما فائدة الطّباق والمقابلة (المحسِّنات المعنويّة)؟', options:['إبراز المعنى وتوضيحه وتأكيده بالتّضاد','إعطاء جرس موسيقي','جذب انتباه السّامع','تقرير المعنى فقط'], correct:0, explain:'فائدتها <b>إبراز المعنى وتوضيحه وتأكيده بالتّضاد</b>.' },
+        { q:'ما فائدة الاقتباس؟', options:['تأكيد المعنى والدّلالة على الثّقافة الدّينية','إعطاء جرس موسيقي فقط','جذب انتباه السّامع فقط','تقرير المعنى فقط'], correct:0, explain:'الاقتباس يُفيد <b>تأكيد المعنى</b>، ويدلّ على <b>ثقافة الكاتب الدّينيّة</b>.' },
+        { q:'ما فائدة الجناس والسّجع والتّصريع؟', options:['إبراز المعنى بالتّضاد','إعطاء جرس موسيقي يطرب له الآذان وتسعد به النّفوس','تقرير المعنى وتوضيحه','جذب انتباه السّامع فقط'], correct:1, explain:'فائدتها <b>إعطاء جرس موسيقي يطرب له الآذان وتسعد به النّفوس</b>.' },
+        { q:'ما فائدة الأساليب الخبرية؟', options:['تقرير المعنى وتوضيحه','جذب انتباه السّامع وتشويقه','إعطاء جرس موسيقي','تأكيد الثّقافة الدّينية'], correct:0, explain:'فائدتها <b>تقرير المعنى وتوضيحه</b>.' },
+        { q:'ما فائدة الأساليب الإنشائية؟', options:['تقرير المعنى فقط','جذب انتباه السّامع وإثارة ذهنه وتشويقه','إعطاء جرس موسيقي فقط','إبراز المعنى بالتّضاد'], correct:1, explain:'فائدتها <b>جذب انتباه السّامع وإثارة ذهنه وتشويقه</b>.' },
+        { q:'الإيجاز يعني أنّ:', options:['اللّفظ أكثر من المعنى','اللّفظ يساوي المعنى','اللّفظ أقلّ من المعنى','لا علاقة بين اللّفظ والمعنى'], correct:2, explain:'الإيجاز: <b>اللّفظ أقلّ من المعنى</b>.' },
+        { q:'المساواة تعني أنّ:', options:['اللّفظ أكثر من المعنى','اللّفظ يساوي المعنى','اللّفظ أقلّ من المعنى','لا علاقة بينهما'], correct:1, explain:'المساواة: <b>اللّفظ يساوي المعنى</b>.' },
+        { q:'الإطناب يعني أنّ:', options:['اللّفظ أكثر من المعنى','اللّفظ يساوي المعنى','اللّفظ أقلّ من المعنى','لا علاقة بينهما'], correct:0, explain:'الإطناب: <b>اللّفظ أكثر من المعنى</b>.' },
+        { q:'ما الفائدة المشتركة للإيجاز والمساواة والإطناب؟', options:['إثارة العقل وتحريك الذّهن وإمتاع النّفس والقوّة في التّعبير','الدّلالة على الثّقافة الدّينية فقط','جرس موسيقي فقط','لا فائدة مشتركة بينها'], correct:0, explain:'فائدتها المشتركة: <b>إثارة العقل، وتحريك الذّهن، وإمتاع النّفس، والقوّة في التّعبير</b>.' },
+        { q:'"وبضدّها تتبيّن الأشياء" عبارة ترتبط بفائدة أيّ محسّن؟', options:['الطّباق والمقابلة','الاقتباس','السّجع','الإطناب'], correct:0, explain:'ترتبط بفائدة <b>الطّباق والمقابلة</b> (إبراز المعنى بالتّضاد).' }
+      ],
+      FILL:[
+        { s:'فائدة الطّباق والمقابلة: إبراز المعنى وتوضيحه وتأكيده بـ ___.', accept:['التضاد','التّضاد'], explain:'بـ <b>التّضاد</b>.' },
+        { s:'فائدة الاقتباس: تأكيد المعنى، والدّلالة على الثّقافة ___.', accept:['الدينية'], explain:'الثّقافة <b>الدّينيّة</b>.' },
+        { s:'فائدة الجناس والسّجع والتّصريع: إعطاء جرس ___.', accept:['موسيقي'], explain:'جرس <b>موسيقي</b>.' },
+        { s:'فائدة الأساليب الخبرية: تقرير المعنى و ___.', accept:['توضيحه'], explain:'تقرير المعنى و<b>توضيحه</b>.' },
+        { s:'فائدة الأساليب الإنشائية: جذب انتباه السّامع وإثارة ذهنه و ___.', accept:['تشويقه'], explain:'وإثارة ذهنه و<b>تشويقه</b>.' },
+        { s:'الإيجاز: اللّفظ ___ من المعنى.', accept:['أقل','أقلّ'], explain:'اللّفظ <b>أقلّ</b> من المعنى.' },
+        { s:'المساواة: اللّفظ ___ المعنى.', accept:['يساوي'], explain:'اللّفظ <b>يساوي</b> المعنى.' },
+        { s:'الإطناب: اللّفظ ___ من المعنى.', accept:['أكثر'], explain:'اللّفظ <b>أكثر</b> من المعنى.' }
+      ],
+      TF:[
+        { s:'فائدة الطّباق والمقابلة إبراز المعنى وتوضيحه بالتّضاد.', v:true, explain:'صواب: هذه فائدتهما الأساسية.' },
+        { s:'فائدة الاقتباس تدلّ على ثقافة الكاتب أو الشّاعر الدّينية.', v:true, explain:'صواب: الاقتباس يدلّ على الثّقافة الدّينية ويؤكّد المعنى.' },
+        { s:'فائدة الجناس والسّجع والتّصريع تقرير المعنى وتوضيحه.', v:false, explain:'خطأ: فائدتها <b>إعطاء جرس موسيقي</b>؛ أمّا تقرير المعنى فهو فائدة الأساليب الخبرية.' },
+        { s:'فائدة الأساليب الإنشائية جذب انتباه السّامع وتشويقه.', v:true, explain:'صواب: هذه فائدتها الأساسية.' },
+        { s:'الإيجاز هو أن يكون اللّفظ أكثر من المعنى.', v:false, explain:'خطأ: الإيجاز هو أن يكون اللّفظ <b>أقلّ</b> من المعنى؛ أمّا الأكثر فهو الإطناب.' },
+        { s:'المساواة هي أن يكون اللّفظ مساويًا للمعنى.', v:true, explain:'صواب: هذا تعريف المساواة.' },
+        { s:'الإيجاز والمساواة والإطناب تشترك في إثارة العقل وتحريك الذّهن.', v:true, explain:'صواب: هذه فائدتها المشتركة.' },
+        { s:'فائدة الأساليب الخبرية جذب انتباه السّامع.', v:false, explain:'خطأ: فائدة الأساليب الخبرية <b>تقرير المعنى وتوضيحه</b>؛ أمّا جذب الانتباه ففائدة الأساليب الإنشائية.' }
+      ],
+      EX:[
+        { s:'الطباق والمقابلة', a:'محسنات معنوية', m:'التضاد', h:'إبراز المعنى وتوضيحه وتأكيده' },
+        { s:'الاقتباس', a:'محسن لفظي/معنوي', m:'الثقافة الدينية', h:'تأكيد المعنى' },
+        { s:'الجناس والسجع والتصريع', a:'محسنات لفظية', m:'جرس موسيقي', h:'إطراب الآذان وإسعاد النفوس' },
+        { s:'الأساليب الخبرية', a:'أسلوب', m:'تقرير المعنى', h:'توضيحه' },
+        { s:'الأساليب الإنشائية', a:'أسلوب', m:'جذب انتباه السامع', h:'إثارة ذهنه وتشويقه' },
+        { s:'الإيجاز', a:'اللفظ أقل', m:'المعنى', h:'إثارة العقل وتحريك الذهن' }
+      ]
+    },
+    {
+      id:'adabi-ilmi', title:'الأسلوب الأدبي والأسلوب العلمي', subtitle:'التعبير عن المشاعر<br>أو عن الحقائق العلمية', badgeColor:'#E3C6A8', icon:'📚',
+      def:'<b>الأسلوب الأدبي:</b> يُستخدم للتّعبير عن <mark class="y">المشاعر والانفعالات والعواطف</mark>، ومجالاته الأدبية المختلفة.<br><b>الأسلوب العلمي:</b> يُستخدم للتّعبير عن <mark class="g">الأفكار والحقائق العلميّة</mark>، ومجالاته العلميّة المختلفة.',
+      video:[{yt:'mPOrSLKPhrU'}],
+      tree:[
+        { title:'الأسلوب الأدبي', color:'blue',
+          rule:'هو الأسلوب الذي يُستخدَم للتّعبير عن <mark class="l"><b>المشاعر والانفعالات والعواطف</b></mark>، ومجالاته الأدبية المختلفة.',
+          children:[
+            { title:'كثرة الخيال', rule:'كثرة استخدام <mark class="l"><b>الخيال والصّور البيانيّة والمحسِّنات البديعيّة</b></mark>.' },
+            { title:'يخاطب القلب', rule:'يخاطب <mark class="l"><b>القلب والوجدان</b></mark>، ويثير مشاعرنا.' },
+            { title:'ألفاظه', rule:'مناسبة للأسلوب <mark class="l"><b>الإنشائيّ</b></mark> ومختلف أنواعه (لا تحتمل معنًى واحدًا فقط).' }
+          ]
+        },
+        { title:'الأسلوب العلمي', color:'green',
+          rule:'هو الأسلوب الذي يُستخدَم للتّعبير عن <mark class="l"><b>الأفكار والحقائق العلميّة</b></mark>، ومجالاته العلميّة المختلفة (الأخبار، التّقارير، المعلومات العلميّة الموجَّهة للجمهور).',
+          children:[
+            { title:'ندرة الخيال', rule:'ندرة استخدام <mark class="l"><b>الخيال</b></mark>، وقلّة استخدام <mark class="l"><b>المحسِّنات البديعيّة والصّور البيانيّة</b></mark>.' },
+            { title:'يخاطب العقل', rule:'يخاطب <mark class="l"><b>العقل</b></mark>، ويقدّم حقائق علميّة تناسب الجمهور.' },
+            { title:'ألفاظه', rule:'مناسبة للأسلوب <mark class="l"><b>الخبريّ المؤكَّد</b></mark>، ولا تحتمل إلّا معنًى واحدًا فقط.' }
+          ]
+        },
+        { title:'📌 خلاصة القواعد (مقارنة)', color:'gold',
+          rule:`<div class="mm-summary-list">
+            <b>1)</b> الأسلوب الأدبي: للتّعبير عن المشاعر والعواطف — الأسلوب العلمي: للتّعبير عن الحقائق العلميّة.<br>
+            <b>2)</b> الأدبي: كثرة الخيال والصّور البيانية والمحسِّنات — العلمي: ندرة الخيال وقلّة المحسِّنات والصّور.<br>
+            <b>3)</b> الأدبي يخاطب القلب والوجدان — العلمي يخاطب العقل.<br>
+            <b>4)</b> ألفاظ الأدبي تناسب الأسلوب الإنشائيّ (متعدّدة المعاني) — ألفاظ العلمي تناسب الأسلوب الخبريّ المؤكَّد (أحادية المعنى).
+          </div>` }
+      ],
+      MCQ:[
+        { q:'ما هو الأسلوب الأدبي؟', options:['الأسلوب الذي يُستخدَم للتّعبير عن المشاعر والانفعالات والعواطف','الأسلوب الذي يُستخدَم للتّعبير عن الحقائق العلميّة فقط','ما يحتمل الصّدق أو الكَذِب','لفظ يُطلق ويُراد به لازم معناه'], correct:0, explain:'الأسلوب الأدبي يُستخدَم للتّعبير عن <b>المشاعر والانفعالات والعواطف</b>.' },
+        { q:'ما هو الأسلوب العلمي؟', options:['الأسلوب الذي يُستخدَم للتّعبير عن الأفكار والحقائق العلميّة','الأسلوب الذي يُستخدَم للتّعبير عن المشاعر فقط','بيان مشاركة شيء لغيره','تشبيه حُذف أحد طرفيه'], correct:0, explain:'الأسلوب العلمي يُستخدَم للتّعبير عن <b>الأفكار والحقائق العلميّة</b>.' },
+        { q:'أيّ الأسلوبين يتميّز بكثرة استخدام الخيال والصّور البيانيّة والمحسِّنات البديعيّة؟', options:['الأدبي','العلمي','كلاهما بالتّساوي','لا واحد منهما'], correct:0, explain:'يتميّز به <b>الأسلوب الأدبي</b>.' },
+        { q:'أيّ الأسلوبين يتميّز بندرة الخيال وقلّة المحسِّنات البديعيّة والصّور البيانيّة؟', options:['الأدبي','العلمي','كلاهما بالتّساوي','لا واحد منهما'], correct:1, explain:'يتميّز به <b>الأسلوب العلمي</b>.' },
+        { q:'أيّ الأسلوبين يخاطب القلب والوجدان ويثير المشاعر؟', options:['الأدبي','العلمي','كلاهما','لا واحد منهما'], correct:0, explain:'<b>الأسلوب الأدبي</b> يخاطب القلب والوجدان.' },
+        { q:'أيّ الأسلوبين يخاطب العقل ويقدّم حقائق علميّة؟', options:['الأدبي','العلمي','كلاهما','لا واحد منهما'], correct:1, explain:'<b>الأسلوب العلمي</b> يخاطب العقل.' },
+        { q:'ألفاظ أيّ أسلوب تناسب الأسلوب الإنشائيّ ومختلف أنواعه؟', options:['الأدبي','العلمي','كلاهما','لا واحد منهما'], correct:0, explain:'ألفاظ <b>الأسلوب الأدبي</b> تناسب الأسلوب الإنشائيّ.' },
+        { q:'ألفاظ أيّ أسلوب تناسب الأسلوب الخبريّ المؤكَّد ولا تحتمل إلّا معنًى واحدًا؟', options:['الأدبي','العلمي','كلاهما','لا واحد منهما'], correct:1, explain:'ألفاظ <b>الأسلوب العلمي</b> تناسب الأسلوب الخبريّ المؤكَّد.' },
+        { q:'أيّ الأسلوبين تشيع فيه مجالات مثل: الأخبار والتّقارير والمعلومات العلميّة الموجّهة للجمهور؟', options:['الأدبي','العلمي','كلاهما','لا واحد منهما'], correct:1, explain:'هذه مجالات <b>الأسلوب العلمي</b>.' }
+      ],
+      FILL:[
+        { s:'الأسلوب الذي يُستخدَم للتّعبير عن المشاعر والانفعالات والعواطف يُسمّى الأسلوب ___.', accept:['الأدبي'], explain:'يُسمّى الأسلوب <b>الأدبي</b>.' },
+        { s:'الأسلوب الذي يُستخدَم للتّعبير عن الأفكار والحقائق العلميّة يُسمّى الأسلوب ___.', accept:['العلمي'], explain:'يُسمّى الأسلوب <b>العلمي</b>.' },
+        { s:'الأسلوب ___ يخاطب القلب والوجدان.', accept:['الأدبي'], explain:'الأسلوب <b>الأدبي</b> يخاطب القلب والوجدان.' },
+        { s:'الأسلوب ___ يخاطب العقل.', accept:['العلمي'], explain:'الأسلوب <b>العلمي</b> يخاطب العقل.' },
+        { s:'الأسلوب ___ تكثر فيه الصّور البيانية والمحسِّنات البديعيّة.', accept:['الأدبي'], explain:'الأسلوب <b>الأدبي</b>.' },
+        { s:'الأسلوب ___ تندر فيه الصّور البيانية والمحسِّنات البديعيّة.', accept:['العلمي'], explain:'الأسلوب <b>العلمي</b>.' },
+        { s:'ألفاظ الأسلوب الأدبي تناسب الأسلوب ___.', accept:['الإنشائي'], explain:'تناسب الأسلوب <b>الإنشائيّ</b>.' },
+        { s:'ألفاظ الأسلوب العلمي تناسب الأسلوب ___ المؤكَّد.', accept:['الخبري'], explain:'تناسب الأسلوب <b>الخبريّ</b> المؤكَّد.' }
+      ],
+      TF:[
+        { s:'الأسلوب الأدبي يُستخدَم للتّعبير عن المشاعر والانفعالات والعواطف.', v:true, explain:'صواب: هذا تعريف الأسلوب الأدبي.' },
+        { s:'الأسلوب العلمي يُستخدَم للتّعبير عن المشاعر والعواطف.', v:false, explain:'خطأ: الأسلوب العلمي يُستخدَم للتّعبير عن <b>الأفكار والحقائق العلميّة</b>.' },
+        { s:'الأسلوب الأدبي تكثر فيه الصّور البيانية والمحسِّنات البديعيّة.', v:true, explain:'صواب: من أبرز خصائص الأسلوب الأدبي.' },
+        { s:'الأسلوب العلمي يخاطب القلب والوجدان.', v:false, explain:'خطأ: الأسلوب العلمي يخاطب <b>العقل</b>؛ أمّا الأدبي فيخاطب القلب والوجدان.' },
+        { s:'ألفاظ الأسلوب العلمي تحتمل معاني متعدّدة.', v:false, explain:'خطأ: ألفاظ الأسلوب العلمي <b>لا تحتمل إلّا معنًى واحدًا</b>؛ أمّا المتعدّدة فتناسب الأسلوب الأدبي.' },
+        { s:'ألفاظ الأسلوب الأدبي مناسبة للأسلوب الإنشائيّ ومختلف أنواعه.', v:true, explain:'صواب: هذه من خصائص الأسلوب الأدبي.' },
+        { s:'الأسلوب العلمي يقدّم حقائق علميّة تناسب الجمهور.', v:true, explain:'صواب: هذا من خصائص الأسلوب العلمي.' },
+        { s:'الأسلوب الأدبي تندر فيه المحسِّنات البديعيّة.', v:false, explain:'خطأ: الأسلوب الأدبي <b>تكثر</b> فيه المحسِّنات البديعيّة؛ أمّا الذي تندر فيه فهو الأسلوب العلمي.' }
+      ],
+      EX:[
+        { s:'الأسلوب الذي يخاطب القلب والوجدان ويثير المشاعر.', a:'الأسلوب الأدبي', m:'المشاعر والعواطف', h:'كثرة الخيال والصور' },
+        { s:'الأسلوب الذي يخاطب العقل ويقدّم حقائق علمية.', a:'الأسلوب العلمي', m:'الأفكار والحقائق', h:'ندرة الخيال والمحسنات' },
+        { s:'ألفاظ هذا الأسلوب مناسبة للأسلوب الإنشائي.', a:'الأسلوب الأدبي', m:'متعددة المعاني', h:'إنشائي' },
+        { s:'ألفاظ هذا الأسلوب مناسبة للأسلوب الخبري المؤكد.', a:'الأسلوب العلمي', m:'معنى واحد', h:'خبري مؤكد' }
+      ]
+    }
+  ];
+
+  /* =========================================================================================
+     التنقّل بين الرئيسية ودرس معيّن
+  ========================================================================================= */
+  const homeView = document.getElementById('homeView');
+  const lessonView = document.getElementById('lessonView');
+  const lessonGrid = document.getElementById('lessonGrid');
+  let currentLesson = null;
+
+  function progressPct(lesson){
+    try{
+      const name = (document.getElementById('studentName').value || localStorage.getItem('balagha_lastName') || '').trim();
+      if(!name) return null;
+      const db = JSON.parse(localStorage.getItem('balagha_progress_v1')) || {};
+      const records = (db[lesson.id] && db[lesson.id][name]) || [];
+      if(!records.length) return null;
+      return records[records.length-1].overall;
+    }catch(e){ return null; }
+  }
+
+  function renderResultsPanel(){
+    const list = document.getElementById('resultsList');
+    list.innerHTML = '';
+    LESSONS.forEach(lesson=>{
+      const pct = progressPct(lesson);
+      const row = document.createElement('div');
+      row.className = 'result-row';
+      let scoreHtml;
+      if(pct === null){
+        scoreHtml = `<span class="rr-score none">لم تبدأ بعد</span>`;
+      } else {
+        const band = pct >= 70 ? 'good' : (pct >= 40 ? 'mid' : 'low');
+        scoreHtml = `<span class="rr-score ${band}">${pct}%</span>`;
+      }
+      row.innerHTML = `<span class="rr-name">${lesson.title}</span>${scoreHtml}`;
+      list.appendChild(row);
+    });
+  }
+
+  function renderHome(){
+    lessonGrid.innerHTML = '';
+    LESSONS.forEach(lesson=>{
+      const card = document.createElement('div');
+      card.className = 'lesson-card';
+      card.style.background = `linear-gradient(150deg, ${lightenColor(lesson.badgeColor, 18)}, ${lesson.badgeColor} 55%, ${darkenColor(lesson.badgeColor, 12)})`;
+      const pct = progressPct(lesson);
+      const progressHtml = pct === null
+        ? `<div class="lc-progress">لم تبدأ بعد</div>`
+        : `<div class="lc-progress">✅ تقدّمك: ${pct}%</div>`;
+      card.innerHTML = `
+        <div class="lc-badge">${lesson.icon || '📘'}</div>
+        <div class="lc-title">${lesson.title}</div>
+        <div class="lc-desc">${lesson.subtitle.replace('<br>',' ')}</div>
+        ${progressHtml}
+      `;
+      card.addEventListener('click', ()=> showLesson(lesson.id));
+      lessonGrid.appendChild(card);
+    });
+    const soon = document.createElement('div');
+    soon.className = 'lesson-card soon';
+    soon.innerHTML = `<div class="lc-badge">➕</div><div class="lc-title">دروس قادمة</div><div class="lc-desc">قريبًا…</div>`;
+    lessonGrid.appendChild(soon);
+    renderResultsPanel();
+  }
+
+  function lightenColor(hex, amt){ return shiftColor(hex, amt); }
+  function darkenColor(hex, amt){ return shiftColor(hex, -amt); }
+  function shiftColor(hex, amt){
+    let c = hex.replace('#','');
+    if(c.length===3) c = c.split('').map(ch=>ch+ch).join('');
+    const num = parseInt(c, 16);
+    let r = (num >> 16) + amt, g = ((num >> 8) & 0x00FF) + amt, b = (num & 0x0000FF) + amt;
+    r = Math.max(0, Math.min(255, r)); g = Math.max(0, Math.min(255, g)); b = Math.max(0, Math.min(255, b));
+    return `rgb(${r},${g},${b})`;
+  }
+
+  function showHome(){
+    currentLesson = null;
+    document.getElementById('lvVideo').src = '';
+    homeView.style.display = '';
+    lessonView.style.display = 'none';
+    ['navMindmap','navListen','navMcq','navFill','navTf','navOral','navFinal'].forEach(id=>{
+      document.getElementById(id).style.display = 'none';
+    });
+    window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+  }
+
+  function buildYtSrc(v){
+    let src = `https://www.youtube.com/embed/${v.yt}?rel=0`;
+    if(v.start) src += `&start=${v.start}`;
+    if(v.end) src += `&end=${v.end}`;
+    return src;
+  }
+  function setLessonVideos(lesson){
+    const videos = Array.isArray(lesson.video) ? lesson.video : (lesson.video ? [lesson.video] : []);
+    const tabsBox = document.getElementById('videoTabs');
+    const frame = document.getElementById('lvVideo');
+    const frameWrap = document.getElementById('videoFrameWrap');
+    const placeholder = document.getElementById('videoPlaceholder');
+    tabsBox.innerHTML = '';
+
+    if(!videos.length){
+      tabsBox.style.display = 'none';
+      frameWrap.style.display = 'none';
+      placeholder.style.display = 'block';
+      frame.src = '';
+      return;
+    }
+
+    frameWrap.style.display = 'block';
+    placeholder.style.display = 'none';
+
+    if(videos.length > 1){
+      tabsBox.style.display = 'flex';
+      videos.forEach((v, i)=>{
+        const tab = document.createElement('div');
+        tab.className = 'video-tab' + (i===0 ? ' active' : '');
+        tab.textContent = v.label || `الجزء ${i+1}`;
+        tab.addEventListener('click', ()=>{
+          tabsBox.querySelectorAll('.video-tab').forEach(t=>t.classList.remove('active'));
+          tab.classList.add('active');
+          frame.src = buildYtSrc(v);
+        });
+        tabsBox.appendChild(tab);
+      });
+    } else {
+      tabsBox.style.display = 'none';
+    }
+    frame.src = buildYtSrc(videos[0]);
+  }
+  function showLesson(id){
+    const lesson = LESSONS.find(l=>l.id===id);
+    if(!lesson) return;
+    currentLesson = lesson;
+    homeView.style.display = 'none';
+    lessonView.style.display = 'block';
+    ['navMindmap','navListen','navMcq','navFill','navTf','navOral','navFinal'].forEach(nid=>{
+      document.getElementById(nid).style.display = 'inline-block';
+    });
+
+    document.title = lesson.title + ' | الظواهر البلاغية';
+    document.getElementById('lvTitle').textContent = lesson.title;
+    document.getElementById('lvSubtitle').innerHTML = lesson.subtitle;
+    document.getElementById('lvDef').innerHTML = lesson.def;
+
+    setLessonVideos(lesson);
+    renderMindmap(lesson);
+    setupExercises(lesson);
+    window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+  }
+
+  document.querySelectorAll('[data-go-home]').forEach(btn=> btn.addEventListener('click', showHome));
+  document.getElementById('navMindmap').addEventListener('click', ()=>{
+    document.getElementById('mindmap').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  document.getElementById('navListen').addEventListener('click', ()=>{
+    document.getElementById('listen').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  /* =========================================================================================
+     الخريطة الذهنية الهرمية
+  ========================================================================================= */
+  function renderMindmap(lesson){
+    const wrap = document.getElementById('mmWrap');
+    wrap.innerHTML = '';
+
+    const root = document.createElement('div');
+    root.className = 'mm-root';
+    root.innerHTML = `<div class="mm-root-box"><b>${lesson.title}</b><span>${lesson.subtitle.replace('<br>',' ')}</span></div>`;
+    wrap.appendChild(root);
+
+    const branchesWrap = document.createElement('div');
+    branchesWrap.className = 'mm-branches';
+    lesson.tree.forEach((branch)=>{
+      branchesWrap.appendChild(renderBranch(branch, false));
+    });
+    wrap.appendChild(branchesWrap);
+  }
+
+  function renderBranch(branch, openByDefault){
+    const det = document.createElement('details');
+    det.className = 'mm-branch c-' + (branch.color || 'blue');
+    det.open = branch.open !== undefined ? branch.open : !!openByDefault;
+
+    const summary = document.createElement('summary');
+    summary.innerHTML = `<span class="mm-branch-title">${branch.title}</span><span class="chev">▾</span>`;
+    det.appendChild(summary);
+
+    const body = document.createElement('div');
+    body.className = 'mm-branch-body';
+    if(branch.rule) body.innerHTML += `<div class="mm-rule">${branch.rule}</div>`;
+    if(branch.example) body.innerHTML += `<div class="mm-example">${branch.example}</div>`;
+
+    if(branch.children && branch.children.length){
+      const childWrap = document.createElement('div');
+      childWrap.className = 'mm-children';
+      branch.children.forEach(ch=>{
+        const c = document.createElement('div');
+        c.className = 'mm-leaf';
+        c.innerHTML = `
+          <span class="mm-leaf-title">${ch.title}</span>
+          ${ch.rule ? `<div class="mm-leaf-rule">${ch.rule}</div>` : ''}
+          ${ch.example ? `<div class="mm-leaf-example">${ch.example}</div>` : ''}
+        `;
+        childWrap.appendChild(c);
+      });
+      body.appendChild(childWrap);
+    }
+    det.appendChild(body);
+    return det;
+  }
+
+  /* =========================================================================================
+     أدوات مشتركة: تطبيع النص العربي + مقارنة الكلمات
+  ========================================================================================= */
+  function normalizeAr(s){
+    return (s||'')
+      .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08D4-\u08E1\u08E3-\u08FF]/g,'')
+      .replace(/[إأآٱا]/g,'ا')
+      .replace(/ى/g,'ي')
+      .replace(/ة/g,'ه')
+      .replace(/ؤ/g,'و')
+      .replace(/ئ/g,'ي')
+      .replace(/[^ابتثجحخدذرزسشصضطظعغفقكلمنهويء\s]/g,'')
+      .replace(/\s+/g,' ')
+      .trim();
+  }
+  function wordsOf(s){ return normalizeAr(s).split(' ').filter(Boolean); }
+  function levenshtein(a,b){
+    const n=a.length, m=b.length;
+    if(n===0) return m; if(m===0) return n;
+    const dp = Array.from({length:n+1},()=>new Array(m+1).fill(0));
+    for(let i=0;i<=n;i++) dp[i][0]=i;
+    for(let j=0;j<=m;j++) dp[0][j]=j;
+    for(let i=1;i<=n;i++){
+      for(let j=1;j<=m;j++){
+        dp[i][j] = a[i-1]===b[j-1] ? dp[i-1][j-1] : 1+Math.min(dp[i-1][j],dp[i][j-1],dp[i-1][j-1]);
+      }
+    }
+    return dp[n][m];
+  }
+  function wordsClose(a,b){
+    if(a===b) return true;
+    const maxLen = Math.max(a.length,b.length);
+    if(maxLen<=2) return a===b;
+    const tol = maxLen<=4 ? 1 : (maxLen<=7 ? 2 : 3);
+    return levenshtein(a,b) <= tol;
+  }
+  function lcsMatchCount(a,b){
+    const n=a.length, m=b.length;
+    const dp = Array.from({length:n+1},()=>new Array(m+1).fill(0));
+    for(let i=1;i<=n;i++) for(let j=1;j<=m;j++)
+      dp[i][j] = wordsClose(a[i-1],b[j-1]) ? dp[i-1][j-1]+1 : Math.max(dp[i-1][j],dp[i][j-1]);
+    return dp[n][m];
+  }
+  function isCorrect(given, correct){
+    const gw = wordsOf(given), cw = wordsOf(correct);
+    if(gw.length===0) return false;
+    const matched = lcsMatchCount(cw, gw);
+    const allowed = Math.max(1, Math.ceil(cw.length/3));
+    return (cw.length - matched) <= allowed;
+  }
+  function exactMatch(given, acceptList){
+    const g = normalizeAr(given);
+    if(!g) return false;
+    return acceptList.some(a => normalizeAr(a) === g);
+  }
+
+  let audioCtx = null;
+  function beepError(){
+    try{
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const t0 = audioCtx.currentTime;
+      [220, 165].forEach((freq, i)=>{
+        const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
+        osc.type = 'square'; osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.001, t0 + i*0.14);
+        gain.gain.linearRampToValueAtTime(0.12, t0 + i*0.14 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + i*0.14 + 0.13);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(t0 + i*0.14); osc.stop(t0 + i*0.14 + 0.15);
+      });
+    }catch(e){}
+  }
+  function beepSuccess(){
+    try{
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const t0 = audioCtx.currentTime;
+      [523, 784].forEach((freq, i)=>{
+        const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
+        osc.type = 'sine'; osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.001, t0 + i*0.1);
+        gain.gain.linearRampToValueAtTime(0.1, t0 + i*0.1 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + i*0.1 + 0.18);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(t0 + i*0.1); osc.stop(t0 + i*0.1 + 0.2);
+      });
+    }catch(e){}
+  }
+
+  /* =========================================================================================
+     قراءة صوتية (Text-to-Speech)
+  ========================================================================================= */
+  let arVoice = null;
+  function pickVoice(){
+    const voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    arVoice = voices.find(v=>/^ar/i.test(v.lang)) || null;
+  }
+  if(window.speechSynthesis){
+    pickVoice();
+    speechSynthesis.onvoiceschanged = pickVoice;
+  }
+  function speakText(text, btn){
+    if(!window.speechSynthesis){ alert('القراءة الصوتية غير مدعومة في هذا المتصفح'); return; }
+    speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'ar-SA';
+    if(arVoice) utter.voice = arVoice;
+    utter.rate = 0.92;
+    if(btn) btn.classList.add('speaking');
+    utter.onend = ()=>{ if(btn) btn.classList.remove('speaking'); };
+    utter.onerror = ()=>{ if(btn) btn.classList.remove('speaking'); };
+    speechSynthesis.speak(utter);
+  }
+  function cleanText(el){
+    return el ? el.textContent.replace(/\s+/g,' ').trim() : '';
+  }
+
+  document.getElementById('hubSpeakBtn').addEventListener('click', (e)=>{
+    speakText(cleanText(document.getElementById('lvDef')), e.currentTarget);
+  });
+
+  /* =========================================================================================
+     نوافذ التمارين المنبثقة (Modals)
+  ========================================================================================= */
+  function openModal(id){
+    const modal = document.getElementById(id);
+    if(!modal) return;
+    modal.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(modalEl){
+    modalEl.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('[data-modal]').forEach(btn=>{
+    btn.addEventListener('click', ()=> openModal(btn.getAttribute('data-modal')));
+  });
+  document.querySelectorAll('.modal-overlay').forEach(overlay=>{
+    overlay.addEventListener('click', (e)=>{ if(e.target === overlay) closeModal(overlay); });
+    const closeBtn = overlay.querySelector('[data-close]');
+    if(closeBtn) closeBtn.addEventListener('click', ()=> closeModal(overlay));
+  });
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape'){
+      document.querySelectorAll('.modal-overlay.show').forEach(o=> closeModal(o));
+    }
+  });
+
+  /* =========================================================================================
+     بناء التمارين الأربعة ديناميكيًا حسب الدرس المفتوح
+  ========================================================================================= */
+  let mcqScore=0, fillScore=0, tfScore=0, oralScore=0;
+  let fillChecked = new Set();
+  let oralDone = new Set();
+  const SRClass = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const FIELDS = [
+    { k:'a', label:'قل: الطرف الأول' },
+    { k:'m', label:'قل: الطرف الثاني' },
+    { k:'h', label:'قل: النوع / الحكم' }
+  ];
+
+  function setupExercises(lesson){
+    mcqScore=0; fillScore=0; tfScore=0; oralScore=0;
+    fillChecked = new Set(); oralDone = new Set();
+
+    /* ---- MCQ ---- */
+    const mcqList = document.getElementById('mcqList');
+    mcqList.innerHTML = '';
+    document.getElementById('mcqScore').textContent = 0;
+    document.getElementById('mcqTotal').textContent = lesson.MCQ.length;
+    lesson.MCQ.forEach((item, qi)=>{
+      const card = document.createElement('div');
+      card.className = 'ex-card';
+      card.innerHTML = `
+        <div class="qn"><span class="num">${qi+1}</span><span class="sent" style="font-size:14.5px">${item.q}</span></div>
+        <div class="mcq-options"></div>
+        <div class="mcq-explain"></div>
+      `;
+      const optsWrap = card.querySelector('.mcq-options');
+      item.options.forEach((opt, oi)=>{
+        const b = document.createElement('button');
+        b.className = 'mcq-btn';
+        b.textContent = opt;
+        b.addEventListener('click', ()=>{
+          const buttons = optsWrap.querySelectorAll('.mcq-btn');
+          buttons.forEach(x=> x.disabled = true);
+          if(oi === item.correct){
+            b.classList.add('correct'); mcqScore++; beepSuccess();
+          } else {
+            b.classList.add('wrong'); buttons[item.correct].classList.add('correct'); beepError();
+          }
+          document.getElementById('mcqScore').textContent = mcqScore;
+          const ex = card.querySelector('.mcq-explain');
+          ex.innerHTML = item.explain;
+          ex.classList.add('show');
+        });
+        optsWrap.appendChild(b);
+      });
+      mcqList.appendChild(card);
+    });
+
+    /* ---- FILL ---- */
+    const fillList = document.getElementById('fillList');
+    fillList.innerHTML = '';
+    document.getElementById('fillScore').textContent = 0;
+    document.getElementById('fillTotal').textContent = lesson.FILL.length;
+    lesson.FILL.forEach((item, qi)=>{
+      const card = document.createElement('div');
+      card.className = 'ex-card';
+      card.innerHTML = `
+        <div class="qn"><span class="num">${qi+1}</span><span class="sent">${item.s}</span></div>
+        <div class="fill-row">
+          <input type="text" placeholder="اكتب الإجابة هنا…">
+          <button>تحقق</button>
+        </div>
+        <div class="fill-feedback"></div>
+      `;
+      const input = card.querySelector('input');
+      const btn = card.querySelector('button');
+      const fb = card.querySelector('.fill-feedback');
+      function check(){
+        const ok = exactMatch(input.value, item.accept);
+        input.classList.remove('ok','bad');
+        input.classList.add(ok ? 'ok' : 'bad');
+        fb.classList.add('show');
+        if(ok){
+          fb.innerHTML = `✅ إجابة صحيحة! ${item.explain}`;
+          beepSuccess();
+          if(!fillChecked.has(qi)){ fillChecked.add(qi); fillScore++; document.getElementById('fillScore').textContent = fillScore; }
+        } else {
+          fb.innerHTML = `❌ حاول مرة أخرى. تلميح: ${item.explain}`;
+          beepError();
+        }
+      }
+      btn.addEventListener('click', check);
+      input.addEventListener('keydown', e=>{ if(e.key==='Enter') check(); });
+      fillList.appendChild(card);
+    });
+
+    /* ---- TF ---- */
+    const tfList = document.getElementById('tfList');
+    tfList.innerHTML = '';
+    document.getElementById('tfScore').textContent = 0;
+    document.getElementById('tfTotal').textContent = lesson.TF.length;
+    lesson.TF.forEach((item, qi)=>{
+      const card = document.createElement('div');
+      card.className = 'ex-card';
+      card.innerHTML = `
+        <div class="qn"><span class="num">${qi+1}</span><span class="sent" style="font-size:14.5px">${item.s}</span></div>
+        <div class="tf-options"></div>
+        <div class="mcq-explain"></div>
+      `;
+      const optsWrap = card.querySelector('.tf-options');
+      [['✅ صواب', true], ['❌ خطأ', false]].forEach(([label, val])=>{
+        const b = document.createElement('button');
+        b.className = 'tf-btn';
+        b.textContent = label;
+        b.addEventListener('click', ()=>{
+          const buttons = optsWrap.querySelectorAll('.tf-btn');
+          buttons.forEach(x=> x.disabled = true);
+          if(val === item.v){
+            b.classList.add('correct'); tfScore++; beepSuccess();
+          } else {
+            b.classList.add('wrong'); buttons[item.v ? 0 : 1].classList.add('correct'); beepError();
+          }
+          document.getElementById('tfScore').textContent = tfScore;
+          const ex = card.querySelector('.mcq-explain');
+          ex.innerHTML = item.explain;
+          ex.classList.add('show');
+        });
+        optsWrap.appendChild(b);
+      });
+      tfList.appendChild(card);
+    });
+
+    /* ---- ORAL ---- */
+    const exList = document.getElementById('exList');
+    exList.innerHTML = '';
+    document.getElementById('oralScore').textContent = 0;
+    document.getElementById('oralTotal').textContent = lesson.EX.length;
+    lesson.EX.forEach((q,i)=>{
+      const card = document.createElement('div');
+      card.className = 'ex-card';
+      card.innerHTML = `
+        <div class="qn"><span class="num">${i+1}</span><span class="sent">${q.s}</span></div>
+        <div class="ex-body"></div>
+      `;
+      exList.appendChild(card);
+      const st = { idx:0, passed:[false,false,false], lastSaid:[null,null,null], lastWasBad:[false,false,false] };
+      renderExCard(card, q, st);
+    });
+
+    renderHistory(document.getElementById('studentName').value.trim());
+  }
+
+  function renderExCard(card, q, st){
+    if(!SRClass){
+      card.querySelector('.ex-body').innerHTML = `<div class="ex-unsupported">🎙️ التعرف على الصوت غير مدعوم في هذا المتصفح.<br>افتحي الصفحة عبر Chrome على أندرويد أو الحاسوب.</div>`;
+      return;
+    }
+    const stepsHtml = FIELDS.map((f,i)=>{
+      let cls = '';
+      if(st.passed[i]) cls='done';
+      else if(i===st.idx) cls = st.wrongFlash===i ? 'wrong' : 'current';
+      return `<span class="${cls}"></span>`;
+    }).join('');
+
+    if(st.idx >= FIELDS.length){
+      card.querySelector('.ex-body').innerHTML = `
+        <div class="ex-steps">${stepsHtml}</div>
+        <div class="ex-done-card">🎉 أحسنت! أجبتَ عن كل عناصر هذه الجملة بشكل صحيح</div>
+      `;
+      return;
+    }
+
+    const f = FIELDS[st.idx];
+    const said = st.lastSaid[st.idx];
+    const saidCls = st.lastWasBad[st.idx] ? 'bad' : (st.passed[st.idx] ? 'ok' : '');
+    card.querySelector('.ex-body').innerHTML = `
+      <div class="ex-steps">${stepsHtml}</div>
+      <div class="ex-field">
+        <div class="flabel"><span class="status">${st.lastWasBad[st.idx] ? '❌' : '🎧'}</span> ${f.label}</div>
+        <div class="ex-said ${saidCls}">${said || 'بانتظار إجابتك…'}</div>
+        <button class="mic-btn" data-idx="${st.idx}">🎙️ اضغط وأجب شفهيًا</button>
+      </div>
+    `;
+    card.querySelector('.mic-btn').addEventListener('click', (e)=> recordExField(card, q, st, e.currentTarget));
+  }
+
+  function recordExField(card, q, st, btn){
+    if(btn.classList.contains('recording')) return;
+    const recognition = new SRClass();
+    recognition.lang = 'ar-SA';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    btn.classList.add('recording');
+    btn.textContent = '🔴 يسجل الآن... تحدث';
+
+    recognition.onresult = (e)=>{
+      const transcript = e.results[0][0].transcript;
+      const f = FIELDS[st.idx];
+      const ok = isCorrect(transcript, q[f.k]);
+      st.lastSaid[st.idx] = transcript;
+      st.lastWasBad[st.idx] = !ok;
+      if(ok){
+        st.passed[st.idx] = true;
+        beepSuccess();
+        st.idx += 1;
+        if(st.idx >= FIELDS.length && !oralDone.has(q)){
+          oralDone.add(q);
+          oralScore = oralDone.size;
+          document.getElementById('oralScore').textContent = oralScore;
+        }
+      } else {
+        beepError();
+      }
+      renderExCard(card, q, st);
+    };
+    recognition.onerror = ()=>{
+      btn.classList.remove('recording');
+      btn.textContent = '🎙️ اضغط وأجب شفهيًا';
+    };
+    recognition.onend = ()=>{
+      btn.classList.remove('recording');
+      btn.textContent = '🎙️ اضغط وأجب شفهيًا';
+    };
+    try{ recognition.start(); }catch(err){ btn.classList.remove('recording'); }
+  }
+
+  /* =========================================================================================
+     اسم التلميذ + حفظ التقدّم محليًا (لكل درس مفتاح مستقل ضمن قاعدة واحدة)
+  ========================================================================================= */
+  const PROGRESS_KEY = 'balagha_progress_v1';
+  const LAST_NAME_KEY = 'balagha_lastName';
+
+  function loadProgressDB(){
+    try{ return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {}; }
+    catch(e){ return {}; }
+  }
+  function saveProgressDB(db){
+    try{ localStorage.setItem(PROGRESS_KEY, JSON.stringify(db)); }catch(e){}
+  }
+
+  const nameInput = document.getElementById('studentName');
+  const historyBox = document.getElementById('studentHistory');
+
+  function renderHistory(name){
+    if(!currentLesson) return;
+    const db = loadProgressDB();
+    const lessonDb = db[currentLesson.id] || {};
+    const records = lessonDb[name] || [];
+    if(!name){
+      historyBox.innerHTML = 'لا توجد محاولات سابقة بعد — اكتب اسمك وابدأ التمارين! 🌱';
+      return;
+    }
+    if(records.length === 0){
+      historyBox.innerHTML = `لا توجد محاولات سابقة باسم <b>${name}</b> في هذا الدرس — هذه أول مرة! 🌱 أنهِ التمارين واضغط زر النتيجة النهائية.`;
+      return;
+    }
+    const last = records[records.length-1];
+    historyBox.innerHTML = `آخر نتيجة محفوظة باسم <b>${name}</b> في هذا الدرس: <b>${last.overall}%</b> (بتاريخ ${last.date}) — حاول أن تتفوق عليها اليوم! 💪`;
+  }
+
+  try{
+    const savedName = localStorage.getItem(LAST_NAME_KEY);
+    if(savedName) nameInput.value = savedName;
+  }catch(e){}
+
+  nameInput.addEventListener('change', ()=>{
+    const n = nameInput.value.trim();
+    try{ localStorage.setItem(LAST_NAME_KEY, n); }catch(e){}
+    renderHistory(n);
+    renderHome();
+  });
+
+  document.getElementById('finishBtn').addEventListener('click', ()=>{
+    if(!currentLesson) return;
+    const lesson = currentLesson;
+    const name = nameInput.value.trim();
+    if(!name){
+      alert('من فضلك اكتب اسمك في الخانة أعلى الصفحة أولًا 👤');
+      nameInput.focus();
+      nameInput.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+    const mcqPct = Math.round((mcqScore / lesson.MCQ.length) * 100);
+    const fillPct = Math.round((fillScore / lesson.FILL.length) * 100);
+    const tfPct = Math.round((tfScore / lesson.TF.length) * 100);
+    const oralPct = Math.round((oralDone.size / lesson.EX.length) * 100);
+    const overall = Math.round((mcqPct + fillPct + tfPct + oralPct) / 4);
+
+    const db = loadProgressDB();
+    db[lesson.id] = db[lesson.id] || {};
+    const records = db[lesson.id][name] || [];
+    const prev = records.length ? records[records.length-1] : null;
+    records.push({ date: new Date().toLocaleDateString('ar-EG'), overall, mcq:mcqPct, fill:fillPct, tf:tfPct, oral:oralPct });
+    db[lesson.id][name] = records.slice(-10);
+    saveProgressDB(db);
+    renderHome();
+    try{ localStorage.setItem(LAST_NAME_KEY, name); }catch(e){}
+
+    let deltaHtml;
+    if(prev){
+      const diff = overall - prev.overall;
+      if(diff > 0){
+        deltaHtml = `<div class="delta up">📈 تطورت في استيعاب الدرس! ارتفعت نسبتك ${diff} نقطة عن المحاولة السابقة (${prev.overall}% ← ${overall}%). أحسنت يا ${name}!</div>`;
+      } else if(diff < 0){
+        deltaHtml = `<div class="delta down">📉 انخفضت نسبتك ${Math.abs(diff)} نقطة عن المحاولة السابقة (${prev.overall}% ← ${overall}%). راجع الدرس وحاول مرة أخرى، أنت قادر!</div>`;
+      } else {
+        deltaHtml = `<div class="delta same">➡️ نفس نسبة محاولتك السابقة (${overall}%). حاول تحسينها في المرة القادمة!</div>`;
+      }
+    } else {
+      deltaHtml = `<div class="delta first">🌱 هذه أول محاولة لك يا ${name} في هذا الدرس، بالتوفيق في تحسين نتيجتك في المرة القادمة!</div>`;
+    }
+
+    const resultBox = document.getElementById('finalResult');
+    resultBox.innerHTML = `
+      <div class="overall-circle">${overall}%</div>
+      <div class="breakdown">
+        <div>✏️ تمرين 1 — اختيار من متعدد: ${mcqScore}/${lesson.MCQ.length} (${mcqPct}%)</div>
+        <div>✏️ تمرين 2 — أكمل الفراغ: ${fillScore}/${lesson.FILL.length} (${fillPct}%)</div>
+        <div>✔️ تمرين 3 — صواب أم خطأ: ${tfScore}/${lesson.TF.length} (${tfPct}%)</div>
+        <div>🎙️ تمرين 4 — تطبيق شفهي: ${oralDone.size}/${lesson.EX.length} (${oralPct}%)</div>
+      </div>
+      ${deltaHtml}
+    `;
+    resultBox.classList.add('show');
+    renderHistory(name);
+    resultBox.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  /* =========================================================================================
+     تثبيت التطبيق (PWA install prompt) — مع تعليمات يدوية لأي متصفح لا يدعم التثبيت التلقائي
+  ========================================================================================= */
+  let deferredInstallPrompt = null;
+  const installBtn = document.getElementById('installBtn');
+  const installToast = document.getElementById('installToast');
+  const installToastText = document.getElementById('installToastText');
+  const installToastGo = document.getElementById('installToastGo');
+  const installToastClose = document.getElementById('installToastClose');
+
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/.test(ua);
+  const isSafari = /^((?!chrome|android|crios|fxios).)*safari/i.test(ua);
+
+  if(isStandalone){
+    installBtn.classList.add('hide');
+  }
+
+  window.addEventListener('beforeinstallprompt', (e)=>{
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if(!sessionStorage.getItem('installDismissed')){
+      showToast('📲 ثبّتي «الظواهر البلاغية» على شاشتك الرئيسية لفتحه كأي تطبيق آخر', true);
+    }
+  });
+
+  function showToast(html, withGoButton){
+    installToastText.innerHTML = html;
+    installToastGo.style.display = withGoButton ? 'inline-block' : 'none';
+    installToastGo.textContent = 'تثبيت';
+    installToast.classList.add('show');
+  }
+
+  async function triggerNativeInstall(){
+    installToast.classList.remove('show');
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+  }
+
+  function showManualInstructions(){
+    if(isIOS && isSafari){
+      showToast('📲 لتثبيت «الظواهر البلاغية»: اضغط زر <b>المشاركة</b> (المربع والسهم للأعلى) بشريط سفاري، ثم اختر <b>«إضافة إلى الشاشة الرئيسية»</b>.', false);
+    } else if(isIOS && !isSafari){
+      showToast('📲 افتح هذه الصفحة عبر متصفح <b>Safari</b> ثم اضغط زر المشاركة واختر <b>«إضافة إلى الشاشة الرئيسية»</b> لتثبيت التطبيق.', false);
+    } else if(isAndroid){
+      showToast('📲 لتثبيت «الظواهر البلاغية»: افتح قائمة المتصفح (⋮) واختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.', false);
+    } else {
+      showToast('📲 لتثبيت «الظواهر البلاغية»: ابحث عن أيقونة التثبيت ⭳ في شريط عنوان المتصفح، أو افتح القائمة واختر <b>«تثبيت التطبيق»</b>.', false);
+    }
+  }
+
+  installBtn.addEventListener('click', ()=>{
+    if(deferredInstallPrompt){
+      triggerNativeInstall();
+    } else {
+      showManualInstructions();
+    }
+  });
+  installToastGo.addEventListener('click', ()=>{
+    if(deferredInstallPrompt) triggerNativeInstall();
+  });
+  installToastClose.addEventListener('click', ()=>{
+    installToast.classList.remove('show');
+    sessionStorage.setItem('installDismissed','1');
+  });
+  window.addEventListener('appinstalled', ()=>{
+    installBtn.classList.add('hide');
+    installToast.classList.remove('show');
+  });
+
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', ()=>{
+      navigator.serviceWorker.register('sw.js').catch(()=>{});
+    });
+  }
+
+  /* =========================================================================================
+     الإقلاع
+  ========================================================================================= */
+  renderHome();
+</script>
+
+</body>
+</html>
